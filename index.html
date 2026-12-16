@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>سامانه آموزشی و آزمون علوم تجربی پایه دوم دبستان</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..900;1,9..40,400..900&family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Sticker style) */
+      --background: #fef7ff;
+      --surface-container-low: #ffffff;
+      --surface-container: #f8eef8;
+      --surface-container-high: #f2e8f2;
+
+      /* Ink */
+      --on-surface: #2e1a28;
+      --on-surface-variant: #604868;
+
+      /* Rules */
+      --outline: #907898;
+      --outline-variant: #dcc8e0;
+
+      /* Accents */
+      --primary: #c2207f;
+      --on-primary: #ffffff;
+      --primary-container: #f080c0;
+      --on-primary-container: #2e1a28;
+      --secondary: #7c52aa;
+      --on-secondary: #ffffff;
+      --secondary-container: #ede2fa;
+      --on-secondary-container: #381e5c;
+      --tertiary: #0096cc;
+      --tertiary-container: #d8f3fc;
+      --error: #c53030;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Semantic */
+      --positive: #15803d;
+      --on-positive: #ffffff;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: #c2207f;
+
+      /* Data series */
+      --data-1: #c2207f;
+      --data-2: #7c52aa;
+      --data-3: #0096cc;
+      --data-4: #d96a00;
+      --data-context: #c8b8d0;
+
+      /* Lab & Illustration Tokens */
+      --lab-sun: #f59e0b;
+      --lab-sun-glow: #fde68a;
+      --lab-leaf: #16a34a;
+      --lab-stem: #22c55e;
+      --lab-leaf-pale: #bef264;
+      --lab-soil: #78350f;
+      --lab-pot: #d97706;
+      --lab-water: #0ea5e9;
+      --lab-water-mud: #92400e;
+      --lab-choc: #5c3317;
+      --lab-choc-melt: #7c3f18;
+      --lab-wood: #b45309;
+      --lab-gold: #eab308;
+      --lab-silver: #94a3b8;
+      --lab-sky-light: #e0f2fe;
+      --lab-night: #1e1b4b;
+      --lab-smoke: #71717a;
+
+      /* Fonts */
+      --font-headline: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-body: 'Vazirmatn', 'DM Sans', sans-serif;
+      --font-label: 'Vazirmatn', 'DM Sans', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.2rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.8125rem;
+
+      /* Shape */
+      --rounded: 1.25rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --shadow-pink: 0 6px 20px rgb(224 64 160 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(224 64 160 / 0.3);
+      --shadow-grape: 0 6px 20px rgb(124 82 170 / 0.18);
+      --shadow-sky: 0 6px 20px rgb(0 150 204 / 0.18);
+      --pop-scale: scale(1.03);
+      --lift: translateY(-4px);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    h2 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    /* Sticker Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-lg);
+    }
+    .card-sky { box-shadow: var(--shadow-sky); }
+    .card-grape { box-shadow: var(--shadow-grape); }
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.75rem var(--space-lg);
+      min-height: 46px;
+      font-size: var(--body-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+
+    .btn-soft {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      box-shadow: none;
+    }
+    .btn-soft:hover:not(:disabled) { background-color: var(--surface-container-high); }
+
+    .btn-positive {
+      background-color: var(--positive);
+      color: var(--on-positive);
+      box-shadow: var(--shadow-sky);
+    }
+
+    .btn-danger-soft {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded-full);
+      padding: 0.35rem 0.9rem;
+      font-size: var(--label-size);
+      font-weight: 700;
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .badge-pink {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-grape {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .badge-sky {
+      background-color: var(--tertiary-container);
+      color: var(--on-surface);
+    }
+    .badge-positive {
+      background-color: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .badge-warning {
+      background-color: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+
+    /* Inputs */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .pill-input {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      border: 2px solid var(--outline);
+      padding: 0.65rem 1.25rem;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Header & HUD */
+    .app-header {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .designer-credit {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: var(--label-size);
+    }
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      padding: 0.45rem 1rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+      min-width: 0;
+    }
+    .progress-fill-pink {
+      background-color: var(--primary);
+    }
+    .progress-fill-grape {
+      background-color: var(--secondary);
+    }
+
+    /* Navigation Tabs (Segmented pill bar) */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--shadow-sky);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.65rem 1.2rem;
+      min-height: 46px;
+      font-size: var(--body-size);
+      font-weight: 700;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      transform: var(--pop-scale);
+    }
+    .nav-pill.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    /* Mascot Guide Bar */
+    .mascot-banner {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .mascot-avatar-wrap {
+      flex-shrink: 0;
+      width: 78px;
+      height: 78px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mascot-speech {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Login Card */
+    .login-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .login-form {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Chapter Map Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .chapter-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .chapter-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .chapter-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .chapter-card.unlocked:hover { transform: var(--lift); }
+    .chapter-card.locked {
+      opacity: 0.72;
+      background: var(--surface-container);
+    }
+    .chapter-card.selected {
+      box-shadow: 0 0 0 3px var(--primary), var(--shadow-pink-deep);
+    }
+    .chapter-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .chapter-num-pill {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Active Lesson & Quiz Container */
+    .lesson-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .callout-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .callout-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .callout-parent {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+    .lesson-points {
+      margin: 0;
+      padding-right: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz Question UI */
+    .quiz-option {
+      width: 100%;
+      text-align: right;
+      justify-content: flex-start;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 0.85rem 1.2rem;
+      min-height: 50px;
+      border: 2px solid transparent;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      transform: var(--pop-scale);
+      background: var(--surface-container-high);
+    }
+    .quiz-option.selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .quiz-option.correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .quiz-option.wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .matching-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .blank-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+    .chip-btn {
+      border: none;
+      border-radius: var(--rounded-full);
+      padding: 0.5rem 1.1rem;
+      min-height: 44px;
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce);
+    }
+    .chip-btn:hover { transform: var(--pop-scale); }
+    .chip-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Lab Workbench */
+    .lab-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .lab-stage {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      overflow: hidden;
+    }
+    .lab-stage svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+    }
+    .lab-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .slider-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    /* Report Card & Medals */
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-sky);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-value {
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .medal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .medal-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--shadow-grape);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: var(--space-sm);
+    }
+    .medal-card.locked {
+      opacity: 0.45;
+      background: var(--surface-container);
+      box-shadow: none;
+    }
+
+    .score-bar-row {
+      display: grid;
+      grid-template-columns: 190px minmax(0, 1fr) 72px;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hidden { display: none !important; }
+
+    /* SVG Animations */
+    @keyframes stringVibrate {
+      0%, 100% { transform: translateY(0); }
+      25% { transform: translateY(-6px); }
+      75% { transform: translateY(6px); }
+    }
+    .vibrating {
+      animation: stringVibrate 110ms linear 10;
+      transform-origin: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 820px) {
+      .login-layout,
+      .lesson-split,
+      .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .hero-panel, .card, .app-header {
+        padding: var(--space-md);
+      }
+      .mascot-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: var(--space-md);
+      }
+      .score-bar-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xs);
+      }
+      .matching-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print Styles for Report Card PDF Export */
+    @media print {
+      body {
+        background: var(--surface-container-low);
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-grid {
+        max-width: 100%;
+        padding: 0;
+      }
+      .card, .hero-panel, .kpi-card {
+        box-shadow: none;
+        border: 2px solid var(--outline-variant);
+      }
+      #view-report {
+        display: grid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Top Header -->
+    <header class="app-header no-print">
+      <div class="header-top">
+        <div class="brand-block">
+          <div class="mascot-avatar-wrap" aria-hidden="true" style="width: 58px; height: 58px;">
+            <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+              <circle cx="32" cy="32" r="28" fill="var(--primary-container)"/>
+              <circle cx="24" cy="28" r="7" fill="var(--surface-container-low)"/>
+              <circle cx="40" cy="28" r="7" fill="var(--surface-container-low)"/>
+              <circle cx="24" cy="28" r="3" fill="var(--on-surface)"/>
+              <circle cx="40" cy="28" r="3" fill="var(--on-surface)"/>
+              <polygon points="32,33 28,39 36,39" fill="var(--lab-sun)"/>
+              <path d="M22 44 Q32 51 42 44" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="display" style="font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.85rem);">
+              کاوشگران <em>علوم</em> پایه دوم دبستان
+            </h1>
+            <div class="designer-credit">
+              <span>طراح سامانه: سالار محمدزاده</span>
+              <span>•</span>
+              <span>بر اساس کتاب علوم تجربی (C206)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <span class="stat-pill" title="امتیاز کل">
+            <i data-lucide="sparkles" aria-hidden="true" style="width:18px;height:18px;color:var(--primary);"></i>
+            <span id="hud-points">۰</span> امتیاز
+          </span>
+          <span class="stat-pill" title="ستاره‌ها">
+            <i data-lucide="star" aria-hidden="true" style="width:18px;height:18px;color:var(--lab-sun);"></i>
+            <span id="hud-stars">۰</span> ستاره
+          </span>
+          <span class="stat-pill" title="مدال‌ها">
+            <i data-lucide="award" aria-hidden="true" style="width:18px;height:18px;color:var(--secondary);"></i>
+            <span id="hud-medals">۰</span> / ۸ مدال
+          </span>
+          <span id="save-indicator" class="badge badge-sky">ذخیره خودکار فعال</span>
+        </div>
+      </div>
+
+      <div id="student-hud-row" class="header-top hidden">
+        <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <span class="badge badge-pink">
+            <i data-lucide="user-check" aria-hidden="true" style="width:16px;height:16px;"></i>
+            دانش‌آموز: <strong id="hud-student-name"></strong>
+          </span>
+          <span class="label-text">پیشرفت کل: <strong id="hud-progress-pct">۰٪</strong></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" id="btn-teacher-unlock" onclick="toggleTeacherUnlock()" style="min-height:44px;padding:0.4rem 1rem;font-size:var(--label-size);">
+            <i data-lucide="unlock" aria-hidden="true" style="width:16px;height:16px;"></i>
+            <span id="teacher-unlock-label">باز کردن همه فصل‌ها (راهنمای معلم)</span>
+          </button>
+          <button type="button" class="btn btn-danger-soft" id="btn-reset-student" onclick="handleResetProgress(this)" style="min-height:44px;padding:0.4rem 1rem;font-size:var(--label-size);">
+            <i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i>
+            شروع مجدد
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-label="نوار پیشرفت کل">
+        <div id="hud-progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </header>
+
+    <!-- Login / Welcome View -->
+    <section id="view-login" class="hero-panel">
+      <div class="login-layout">
+        <div>
+          <span class="badge badge-grape" style="margin-bottom:var(--space-sm);">خوش آمدی کاوشگر کوچک!</span>
+          <h2 class="display" style="margin-bottom:var(--space-md);">
+            آماده‌ای با <em>دانا</em> دنیای علوم را کشف کنی؟
+          </h2>
+          <p style="color:var(--on-surface-variant);margin-bottom:var(--space-lg);">
+            در این سامانه یادگیری شاد، ۷ فصل کتاب علوم تجربی دوم دبستان را با آزمایش‌های علمی زنده، پرسش‌های بازی‌گونه و مدال‌های افتخار یاد می‌گیری و در پایان کارنامه رنگارنگ می‌گیری.
+          </p>
+          <form class="login-form" onsubmit="submitLogin(event)">
+            <div class="field-group">
+              <label for="input-first-name" class="field-label">نام دانش‌آموز</label>
+              <input type="text" id="input-first-name" class="pill-input" required autocomplete="given-name">
+            </div>
+            <div class="field-group">
+              <label for="input-last-name" class="field-label">نام خانوادگی دانش‌آموز</label>
+              <input type="text" id="input-last-name" class="pill-input" required autocomplete="family-name">
+            </div>
+            <div id="login-error" class="label-text hidden" style="color:var(--error);"></div>
+            <div style="padding-top:var(--space-xs);">
+              <button type="submit" class="btn btn-primary" style="width:100%;min-height:54px;">
+                <i data-lucide="rocket" aria-hidden="true" style="width:20px;height:20px;"></i>
+                ورود به دنیای علوم و شروع یادگیری
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-md);text-align:center;">
+          <svg viewBox="0 0 260 240" width="240" height="220" aria-hidden="true">
+            <circle cx="130" cy="120" r="105" fill="var(--surface-container)"/>
+            <circle cx="130" cy="120" r="88" fill="var(--tertiary-container)"/>
+            <!-- Cute Explorer Owl Mascot -->
+            <ellipse cx="130" cy="145" rx="56" ry="52" fill="var(--secondary)"/>
+            <ellipse cx="130" cy="154" rx="36" ry="34" fill="var(--surface-container-low)"/>
+            <circle cx="130" cy="96" r="46" fill="var(--secondary)"/>
+            <!-- Ear tufts -->
+            <polygon points="90,66 105,45 112,72" fill="var(--primary)"/>
+            <polygon points="170,66 155,45 148,72" fill="var(--primary)"/>
+            <!-- Glasses & Eyes -->
+            <circle cx="111" cy="94" r="18" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="4"/>
+            <circle cx="149" cy="94" r="18" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="4"/>
+            <line x1="129" y1="94" x2="131" y2="94" stroke="var(--on-surface)" stroke-width="4"/>
+            <circle cx="113" cy="94" r="7" fill="var(--on-surface)"/>
+            <circle cx="147" cy="94" r="7" fill="var(--on-surface)"/>
+            <circle cx="115" cy="91" r="2.5" fill="var(--surface-container-low)"/>
+            <circle cx="149" cy="91" r="2.5" fill="var(--surface-container-low)"/>
+            <!-- Beak & Smile -->
+            <polygon points="130,104 123,115 137,115" fill="var(--lab-sun)"/>
+            <!-- Wings -->
+            <ellipse cx="76" cy="145" rx="16" ry="30" transform="rotate(18 76 145)" fill="var(--primary)"/>
+            <ellipse cx="184" cy="145" rx="16" ry="30" transform="rotate(-18 184 145)" fill="var(--primary)"/>
+            <!-- Magnifying glass -->
+            <circle cx="195" cy="115" r="17" fill="var(--lab-sky-light)" stroke="var(--on-surface)" stroke-width="4"/>
+            <line x1="184" y1="128" x2="172" y2="144" stroke="var(--lab-wood)" stroke-width="6" stroke-linecap="round"/>
+            <!-- Stars -->
+            <circle cx="52" cy="64" r="6" fill="var(--lab-sun)"/>
+            <circle cx="212" cy="54" r="8" fill="var(--primary-container)"/>
+          </svg>
+          <div class="callout-box" style="max-width: 320px;">
+            <strong>سلام دوست خوبم! من دانا هستم</strong>
+            <span class="label-text">در هر فصل همراهت هستم، راهنمایی‌ات می‌کنم و با هم آزمایش‌های جالب انجام می‌دهیم.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main App Container (shown after login) -->
+    <main id="app-main" class="hidden" style="display:grid;gap:var(--space-lg);">
+      <!-- Mascot Encouragement Banner -->
+      <div class="mascot-banner no-print">
+        <div class="mascot-avatar-wrap" aria-hidden="true">
+          <svg id="mascot-face-svg" viewBox="0 0 80 80" width="66" height="66" aria-hidden="true">
+            <circle cx="40" cy="40" r="36" fill="var(--secondary)"/>
+            <polygon points="16,20 26,6 32,24" fill="var(--primary)"/>
+            <polygon points="64,20 54,6 48,24" fill="var(--primary)"/>
+            <circle cx="28" cy="38" r="12" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+            <circle cx="52" cy="38" r="12" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="3"/>
+            <circle cx="29" cy="38" r="5" fill="var(--on-surface)"/>
+            <circle cx="51" cy="38" r="5" fill="var(--on-surface)"/>
+            <polygon points="40,44 35,52 45,52" fill="var(--lab-sun)"/>
+            <path id="mascot-mouth" d="M31 58 Q40 65 49 58" stroke="var(--surface-container-low)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div class="mascot-speech">
+          <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+            <strong id="mascot-title" style="color:var(--primary);">پیام دانا:</strong>
+            <span id="mascot-badge" class="badge badge-pink">آماده کاوش</span>
+          </div>
+          <p id="mascot-message" style="margin:0;">فصل اول را انتخاب کن، درس را بخوان، آزمایش کن و با حل آزمون، ستاره‌ها و مدال‌ها را بگیر!</p>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Bar -->
+      <nav class="nav-bar no-print" aria-label="بخش‌های اصلی سامانه">
+        <div class="nav-pills">
+          <button type="button" class="nav-pill active" id="tab-chapters" onclick="switchView('chapters')">
+            <i data-lucide="book-open" aria-hidden="true" style="width:18px;height:18px;"></i>
+            فصل‌های کتاب و آزمون
+          </button>
+          <button type="button" class="nav-pill" id="tab-labs" onclick="switchView('labs')">
+            <i data-lucide="flask-conical" aria-hidden="true" style="width:18px;height:18px;"></i>
+            آزمایشگاه مجازی علوم
+          </button>
+          <button type="button" class="nav-pill" id="tab-final" onclick="switchView('final')">
+            <i data-lucide="clipboard-check" aria-hidden="true" style="width:18px;height:18px;"></i>
+            آزمون جامع پایانی
+          </button>
+          <button type="button" class="nav-pill" id="tab-report" onclick="switchView('report')">
+            <i data-lucide="trophy" aria-hidden="true" style="width:18px;height:18px;"></i>
+            کارنامه و مدال‌ها
+          </button>
+        </div>
+      </nav>
+
+      <!-- VIEW 1: CHAPTERS & LESSON + QUIZ -->
+      <section id="view-chapters" style="display:grid;gap:var(--space-lg);">
+        <div class="card-grid" id="chapters-grid"></div>
+
+        <!-- Active Chapter Panel -->
+        <div id="active-chapter-panel" class="hero-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
+            <div>
+              <span id="chapter-badge-label" class="badge badge-grape">فصل ۱</span>
+              <h2 id="chapter-active-title" style="margin-top:var(--space-xs);">عنوان فصل</h2>
+            </div>
+            <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary" id="chapter-lab-shortcut" onclick="openRelatedLab()">
+                <i data-lucide="flask-conical" aria-hidden="true" style="width:18px;height:18px;"></i>
+                ورود به آزمایش مرتبط
+              </button>
+            </div>
+          </div>
+
+          <div class="lesson-split">
+            <!-- Lesson Content -->
+            <div style="display:grid;gap:var(--space-md);">
+              <div class="card" style="box-shadow:var(--shadow-sky);">
+                <h3>نکته‌های مهم درس</h3>
+                <p id="chapter-summary" style="margin-top:var(--space-xs);"></p>
+                <ul id="chapter-points" class="lesson-points"></ul>
+              </div>
+
+              <div id="chapter-safety-box" class="callout-box callout-warning">
+                <strong style="display:flex;align-items:center;gap:var(--space-xs);">
+                  <i data-lucide="alert-triangle" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  نکته ایمنی و مشاهده علمی
+                </strong>
+                <span id="chapter-safety-text"></span>
+              </div>
+
+              <div class="callout-box callout-parent">
+                <strong style="display:flex;align-items:center;gap:var(--space-xs);">
+                  <i data-lucide="heart-handshake" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  راهنمای والدین و معلمان (برگرفته از کتاب درسی)
+                </strong>
+                <span id="chapter-parent-text"></span>
+              </div>
+            </div>
+
+            <!-- Interactive Chapter Quiz -->
+            <div class="card" style="box-shadow:var(--shadow-pink);">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);margin-bottom:var(--space-md);flex-wrap:wrap;">
+                <h3 style="margin:0;">آزمون تعاملی این فصل</h3>
+                <span id="quiz-progress-badge" class="badge badge-pink">سوال ۱ از ۴</span>
+              </div>
+
+              <div id="chapter-quiz-container" style="display:grid;gap:var(--space-md);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: VIRTUAL SCIENCE LAB -->
+      <section id="view-labs" class="hidden" style="display:grid;gap:var(--space-lg);">
+        <div class="hero-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);margin-bottom:var(--space-md);">
+            <div>
+              <h2>آزمایشگاه علمی و عملی مجازی</h2>
+              <p style="margin:0;color:var(--on-surface-variant);">وسایل آزمایشگاه را با دست خودت امتحان کن و نتیجه علمی هر آزمایش را ببین!</p>
+            </div>
+            <span id="lab-completed-badge" class="badge badge-positive">۰ از ۵ آزمایش انجام شده</span>
+          </div>
+
+          <div class="lab-tabs" style="margin-bottom:var(--space-lg);">
+            <button type="button" class="btn btn-primary" id="lab-btn-sun" onclick="selectLab('sun')">۱. نور خورشید و دماسنج</button>
+            <button type="button" class="btn btn-soft" id="lab-btn-sound" onclick="selectLab('sound')">۲. لرزش کش و تولید صدا</button>
+            <button type="button" class="btn btn-soft" id="lab-btn-bean" onclick="selectLab('bean')">۳. رشد دانه لوبیا</button>
+            <button type="button" class="btn btn-soft" id="lab-btn-matter" onclick="selectLab('matter')">۴. ذوب شکلات و جامد/مایع</button>
+            <button type="button" class="btn btn-soft" id="lab-btn-env" onclick="selectLab('env')">۵. تصفیه آب و هوای سالم</button>
+          </div>
+
+          <!-- Lab 1: Sun Angle & Thermometer -->
+          <div id="lab-panel-sun" class="lab-grid">
+            <div class="lab-stage">
+              <svg viewBox="0 0 460 280" aria-label="آزمایش تابش راست و مایل نور خورشید روی دو سکه">
+                <rect x="0" y="0" width="460" height="280" rx="20" fill="var(--lab-night)"/>
+                <!-- Desk -->
+                <rect x="20" y="210" width="420" height="44" rx="12" fill="var(--lab-wood)"/>
+                <!-- Right Lamp (Straight 90 deg) -->
+                <g>
+                  <rect x="105" y="22" width="40" height="26" rx="8" fill="var(--secondary)"/>
+                  <polygon id="sun-beam-direct" points="110,48 140,48 165,205 85,205" fill="var(--lab-sun-glow)" opacity="0.55"/>
+                  <ellipse cx="125" cy="205" rx="28" ry="9" fill="var(--lab-gold)"/>
+                  <text x="125" y="236" text-anchor="middle" fill="var(--surface-container-low)" font-size="13" font-weight="700">سکه ۱ (تابش راست)</text>
+                </g>
+                <!-- Left Lamp (Slanted angle) -->
+                <g>
+                  <rect x="360" y="38" width="40" height="26" rx="8" transform="rotate(35 380 51)" fill="var(--secondary)"/>
+                  <polygon id="sun-beam-slant" points="355,58 380,74 345,205 235,205" fill="var(--lab-sun-glow)" opacity="0.32"/>
+                  <ellipse cx="295" cy="205" rx="28" ry="9" fill="var(--lab-gold)"/>
+                  <text x="295" y="236" text-anchor="middle" fill="var(--surface-container-low)" font-size="13" font-weight="700">سکه ۲ (تابش مایل)</text>
+                </g>
+                <!-- Thermometers -->
+                <g transform="translate(46, 65)">
+                  <rect x="0" y="0" width="22" height="120" rx="11" fill="var(--surface-container-low)"/>
+                  <circle cx="11" cy="120" r="16" fill="var(--primary)"/>
+                  <rect id="therm-direct-fill" x="6" y="75" width="10" height="45" rx="5" fill="var(--primary)"/>
+                  <text id="therm-direct-label" x="11" y="-10" text-anchor="middle" fill="var(--surface-container-low)" font-size="13" font-weight="800">۲۵°C</text>
+                </g>
+                <g transform="translate(392, 65)">
+                  <rect x="0" y="0" width="22" height="120" rx="11" fill="var(--surface-container-low)"/>
+                  <circle cx="11" cy="120" r="16" fill="var(--tertiary)"/>
+                  <rect id="therm-slant-fill" x="6" y="95" width="10" height="25" rx="5" fill="var(--tertiary)"/>
+                  <text id="therm-slant-label" x="11" y="-10" text-anchor="middle" fill="var(--surface-container-low)" font-size="13" font-weight="800">۲۵°C</text>
+                </g>
+              </svg>
+            </div>
+            <div class="lab-controls">
+              <h3>آزمایش دو سکه و زاویه تابش نور</h3>
+              <p style="margin:0;">در کتاب علوم خواندیم که در تابستان نور خورشید راست‌تر و در زمستان مایل‌تر می‌تابد. زمان تابش چراغ‌ها را زیاد کن و دماسنج‌ها را مقایسه کن!</p>
+              <div class="slider-row">
+                <label for="slider-sun-minutes" class="field-label">مدت زمان تابش چراغ مطالعه: <strong id="sun-minutes-val">۰ دقیقه</strong></label>
+                <input type="range" id="slider-sun-minutes" min="0" max="15" value="0" oninput="updateSunLab(this.value)">
+              </div>
+              <div class="callout-box" id="sun-lab-result">
+                <strong>نتیجه مشاهده:</strong>
+                <span>اسلایدر زمان را به جلو بکش تا نور به سکه‌ها بتابد و تغییر دما را ببینی.</span>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="markLabDone('sun')">
+                <i data-lucide="check-circle" aria-hidden="true" style="width:18px;height:18px;"></i>
+                ثبت مشاهده و دریافت ۱۰ امتیاز
+              </button>
+            </div>
+          </div>
+
+          <!-- Lab 2: Rubber Band Vibration & Sound -->
+          <div id="lab-panel-sound" class="lab-grid hidden">
+            <div class="lab-stage">
+              <svg viewBox="0 0 460 250" aria-label="آزمایش لرزش کش و تولید صدا">
+                <rect x="0" y="0" width="460" height="250" rx="20" fill="var(--surface-container-low)"/>
+                <!-- Wooden box -->
+                <rect x="55" y="130" width="350" height="75" rx="16" fill="var(--lab-wood)"/>
+                <ellipse cx="230" cy="150" rx="68" ry="20" fill="var(--on-surface)"/>
+                <!-- Pins -->
+                <rect x="78" y="92" width="14" height="44" rx="7" fill="var(--secondary)"/>
+                <rect x="368" y="92" width="14" height="44" rx="7" fill="var(--secondary)"/>
+                <!-- Rubber band -->
+                <line id="sound-rubber-band" x1="85" y1="104" x2="375" y2="104" stroke="var(--primary)" stroke-width="6" stroke-linecap="round"/>
+                <!-- Sound wave circles -->
+                <g id="sound-waves-group" opacity="0">
+                  <path d="M180 65 Q230 35 280 65" stroke="var(--tertiary)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                  <path d="M150 45 Q230 8 310 45" stroke="var(--secondary)" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </g>
+                <text id="sound-svg-status" x="230" y="232" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="700">کش ساکت است (لرزش ندارد)</text>
+              </svg>
+            </div>
+            <div class="lab-controls">
+              <h3>آزمایش لرزش کش و تولید صدا</h3>
+              <p style="margin:0;">وقتی کش را می‌کشیم و رها می‌کنیم، می‌لرزد و صدا تولید می‌کند. کشیدگی کش را تغییر بده و صدایش را بشنو!</p>
+              <div class="slider-row">
+                <label for="slider-band-tension" class="field-label">میزان کشیدگی کش: <strong id="band-tension-val">متوسط</strong></label>
+                <input type="range" id="slider-band-tension" min="1" max="3" value="2" oninput="updateSoundTension(this.value)">
+              </div>
+              <button type="button" class="btn btn-secondary" onclick="pluckRubberBand()">
+                <i data-lucide="volume-2" aria-hidden="true" style="width:18px;height:18px;"></i>
+                لرزاندن کش و شنیدن صدا
+              </button>
+              <div class="callout-box" id="sound-lab-result">
+                <strong>یافته علمی:</strong>
+                <span>کش هرچه سفت‌تر باشد، تندتر می‌لرزد و صدای زیرتری می‌سازد!</span>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="markLabDone('sound')">
+                <i data-lucide="check-circle" aria-hidden="true" style="width:18px;height:18px;"></i>
+                ثبت مشاهده و دریافت ۱۰ امتیاز
+              </button>
+            </div>
+          </div>
+
+          <!-- Lab 3: Bean Growth in Light vs Shade -->
+          <div id="lab-panel-bean" class="lab-grid hidden">
+            <div class="lab-stage">
+              <svg viewBox="0 0 460 280" aria-label="مقایسه رشد دانه لوبیا در نور آفتاب و سایه">
+                <!-- Left half: Sunlight -->
+                <rect x="10" y="10" width="215" height="260" rx="18" fill="var(--lab-sky-light)"/>
+                <circle cx="62" cy="54" r="26" fill="var(--lab-sun)"/>
+                <text x="118" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">در نور آفتاب</text>
+                <!-- Right half: Shade -->
+                <rect x="235" y="10" width="215" height="260" rx="18" fill="var(--surface-container-high)"/>
+                <text x="342" y="34" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">در سایه (تاریکی)</text>
+
+                <!-- Sun Plant Group -->
+                <g id="bean-sun-plant">
+                  <path id="bean-sun-stem" d="M118 205 L118 205" stroke="var(--lab-stem)" stroke-width="6" stroke-linecap="round"/>
+                  <ellipse id="bean-sun-leaf1" cx="102" cy="165" rx="0" ry="0" fill="var(--lab-leaf)"/>
+                  <ellipse id="bean-sun-leaf2" cx="134" cy="160" rx="0" ry="0" fill="var(--lab-leaf)"/>
+                </g>
+                <!-- Shade Plant Group -->
+                <g id="bean-shade-plant">
+                  <path id="bean-shade-stem" d="M342 205 L342 205" stroke="var(--lab-leaf-pale)" stroke-width="4" stroke-linecap="round"/>
+                  <ellipse id="bean-shade-leaf1" cx="330" cy="180" rx="0" ry="0" fill="var(--lab-leaf-pale)"/>
+                </g>
+
+                <!-- Pots -->
+                <polygon points="82,205 154,205 144,255 92,255" fill="var(--lab-pot)"/>
+                <rect x="76" y="198" width="84" height="12" rx="6" fill="var(--lab-soil)"/>
+                <polygon points="306,205 378,205 368,255 316,255" fill="var(--lab-pot)"/>
+                <rect x="300" y="198" width="84" height="12" rx="6" fill="var(--lab-soil)"/>
+              </svg>
+            </div>
+            <div class="lab-controls">
+              <h3>آزمایش رشد دانه لوبیا در نور و سایه</h3>
+              <p style="margin:0;">دو گلدان لوبیا کاشته‌ایم: یکی در نور آفتاب و دیگری در سایه. به آن‌ها آب بده و گذر روزها را ببین!</p>
+              <div style="display:flex;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+                <span class="badge badge-sky">روز: <strong id="bean-day-val">۱</strong> از ۱۰</span>
+                <span class="badge badge-grape" id="bean-water-badge">نیاز به آبیاری</span>
+              </div>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" onclick="waterBeans()">
+                  <i data-lucide="droplets" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  آبیاری هر دو گلدان
+                </button>
+                <button type="button" class="btn btn-soft" onclick="advanceBeanDay()">
+                  <i data-lucide="sun" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  رفتن به روز بعد (+۱ روز)
+                </button>
+                <button type="button" class="btn btn-soft" onclick="resetBeanLab()">شروع دوباره</button>
+              </div>
+              <div class="callout-box" id="bean-lab-result">
+                <strong>وضعیت رشد:</strong>
+                <span>ابتدا به گلدان‌ها آب بده و سپس روزها را جلو ببر!</span>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="markLabDone('bean')">
+                <i data-lucide="check-circle" aria-hidden="true" style="width:18px;height:18px;"></i>
+                ثبت مشاهده و دریافت ۱۰ امتیاز
+              </button>
+            </div>
+          </div>
+
+          <!-- Lab 4: Chocolate Melting & Solid/Liquid -->
+          <div id="lab-panel-matter" class="lab-grid hidden">
+            <div class="lab-stage">
+              <svg viewBox="0 0 460 270" aria-label="آزمایش ذوب شکلات و شکل جامد و مایع در ظرف‌ها">
+                <rect x="0" y="0" width="460" height="270" rx="20" fill="var(--surface-container-low)"/>
+                <!-- Left: Chocolate heating/cooling -->
+                <text x="118" y="30" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">۱. ذوب و انجماد شکلات</text>
+                <rect x="48" y="195" width="140" height="22" rx="10" fill="var(--outline)"/>
+                <ellipse cx="118" cy="175" rx="64" ry="18" fill="var(--surface-container-high)"/>
+                <rect id="choc-solid-shape" x="82" y="130" width="72" height="44" rx="8" fill="var(--lab-choc)"/>
+                <ellipse id="choc-melt-shape" cx="118" cy="172" rx="52" ry="12" fill="var(--lab-choc-melt)" opacity="0"/>
+                <text id="choc-temp-text" x="118" y="244" text-anchor="middle" fill="var(--primary)" font-size="14" font-weight="800">دما: ۲۰°C (جامد)</text>
+
+                <!-- Right: Solid Almond vs Liquid Syrup in Container -->
+                <text x="342" y="30" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">۲. شکل ماده در ظرف‌ها</text>
+                <!-- Container outline (Glass or Plate or Bowl) -->
+                <g id="container-glass">
+                  <polygon points="302,90 382,90 370,205 314,205" fill="var(--lab-sky-light)" stroke="var(--tertiary)" stroke-width="4"/>
+                </g>
+                <g id="container-plate" class="hidden">
+                  <ellipse cx="342" cy="195" rx="85" ry="18" fill="var(--lab-sky-light)" stroke="var(--tertiary)" stroke-width="4"/>
+                </g>
+                <!-- Substance inside -->
+                <ellipse id="matter-almond" cx="342" cy="182" rx="22" ry="13" fill="var(--lab-wood)"/>
+                <polygon id="matter-syrup-glass" class="hidden" points="308,132 376,132 368,202 316,202" fill="var(--primary)" opacity="0.8"/>
+                <ellipse id="matter-syrup-plate" class="hidden" cx="342" cy="194" rx="68" ry="11" fill="var(--primary)" opacity="0.8"/>
+                <text id="matter-shape-text" x="342" y="244" text-anchor="middle" fill="var(--secondary)" font-size="13" font-weight="700">بادام (جامد): شکلش ثابت است</text>
+              </svg>
+            </div>
+            <div class="lab-controls">
+              <h3>آزمایش ذوب شکلات، جامد و مایع</h3>
+              <div class="slider-row">
+                <label for="slider-choc-temp" class="field-label">تغییر دمای شکلات آجیلی: <strong id="choc-temp-val">۲۰°C</strong></label>
+                <input type="range" id="slider-choc-temp" min="5" max="60" value="20" oninput="updateChocTemp(this.value)">
+              </div>
+              <div style="display:grid;gap:var(--space-xs);">
+                <span class="field-label">مقایسه جامد (بادام) و مایع (شربت) در ظرف‌ها:</span>
+                <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+                  <button type="button" class="chip-btn active" id="btn-mat-almond" onclick="setMatterType('almond')">بادام (جامد)</button>
+                  <button type="button" class="chip-btn" id="btn-mat-syrup" onclick="setMatterType('syrup')">شربت (مایع)</button>
+                </div>
+                <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;margin-top:var(--space-xs);">
+                  <button type="button" class="chip-btn active" id="btn-cont-glass" onclick="setContainerType('glass')">داخل لیوان</button>
+                  <button type="button" class="chip-btn" id="btn-cont-plate" onclick="setContainerType('plate')">داخل بشقاب</button>
+                </div>
+              </div>
+              <div class="callout-box" id="matter-lab-result">
+                <strong>نتیجه آزمایش:</strong>
+                <span>جامدها شکل ثابتی دارند، اما مایع‌ها به شکل ظرف خود درمی‌آیند. شکلات با گرما ذوب و با سرما دوباره سفت می‌شود!</span>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="markLabDone('matter')">
+                <i data-lucide="check-circle" aria-hidden="true" style="width:18px;height:18px;"></i>
+                ثبت مشاهده و دریافت ۱۰ امتیاز
+              </button>
+            </div>
+          </div>
+
+          <!-- Lab 5: Water Filtration & Clean Air -->
+          <div id="lab-panel-env" class="lab-grid hidden">
+            <div class="lab-stage">
+              <svg viewBox="0 0 460 270" aria-label="آزمایش تصفیه آب و هوای پاک">
+                <rect x="0" y="0" width="460" height="270" rx="20" fill="var(--surface-container-low)"/>
+                <!-- Left: Water Filter -->
+                <text x="118" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">۱. فیلتر تصفیه آب</text>
+                <!-- Top muddy water -->
+                <rect x="68" y="42" width="100" height="44" rx="10" fill="var(--lab-water-mud)" opacity="0.75"/>
+                <!-- Filter bottle layers -->
+                <polygon points="62,88 174,88 148,175 88,175" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="3"/>
+                <rect x="74" y="96" width="88" height="18" rx="4" fill="var(--lab-silver)"/>
+                <rect x="80" y="118" width="76" height="18" rx="4" fill="var(--lab-sun-glow)"/>
+                <rect x="86" y="140" width="64" height="18" rx="4" fill="var(--on-surface)"/>
+                <!-- Clean water glass -->
+                <rect x="76" y="196" width="84" height="52" rx="10" fill="var(--lab-sky-light)" stroke="var(--tertiary)" stroke-width="3"/>
+                <rect id="env-clean-water" x="80" y="246" width="76" height="0" rx="6" fill="var(--lab-water)"/>
+
+                <!-- Right: Air Bottle -->
+                <text x="342" y="28" text-anchor="middle" fill="var(--on-surface)" font-size="14" font-weight="800">۲. بطری آزمایش هوا</text>
+                <rect id="env-air-sky" x="255" y="45" width="174" height="185" rx="22" fill="var(--lab-sky-light)" stroke="var(--tertiary)" stroke-width="3"/>
+                <circle id="env-smoke-1" cx="315" cy="115" r="24" fill="var(--lab-smoke)" opacity="0"/>
+                <circle id="env-smoke-2" cx="358" cy="135" r="28" fill="var(--lab-smoke)" opacity="0"/>
+                <circle id="env-smoke-3" cx="336" cy="90" r="22" fill="var(--lab-smoke)" opacity="0"/>
+                <!-- Tree -->
+                <rect x="334" y="175" width="16" height="45" fill="var(--lab-wood)"/>
+                <circle id="env-tree-crown" cx="342" cy="158" r="32" fill="var(--lab-leaf)"/>
+                <text id="env-air-label" x="342" y="254" text-anchor="middle" fill="var(--positive)" font-size="13" font-weight="800">هوا پاک و سالم است</text>
+              </svg>
+            </div>
+            <div class="lab-controls">
+              <h3>آزمایش تصفیه آب و پاکیزگی هوا</h3>
+              <p style="margin:0;">آب گل‌آلود را از لایه‌های سنگ‌ریزه، ماسه و زغال عبور بده و اثر دود و درخت‌کاری را روی هوای بطری آزمایش کن!</p>
+              <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" onclick="runWaterFilter()">
+                  <i data-lucide="filter" aria-hidden="true" style="width:18px;height:18px;"></i>
+                  عبور آب کدر از صافی
+                </button>
+                <button type="button" class="btn btn-soft" onclick="toggleAirSmoke(true)">ایجاد دود در بطری</button>
+                <button type="button" class="btn btn-positive" onclick="toggleAirSmoke(false)">پاک‌سازی با درخت‌کاری</button>
+              </div>
+              <div class="callout-box" id="env-lab-result">
+                <strong>نکته مهم:</strong>
+                <span>لایه صافی گل‌ولای آب را می‌گیرد، ولی برای نوشیدن حتماً باید آب بهداشتی و لوله‌کشی باشد. درختان هوا را پاک و باطراوت می‌کنند!</span>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="markLabDone('env')">
+                <i data-lucide="check-circle" aria-hidden="true" style="width:18px;height:18px;"></i>
+                ثبت مشاهده و دریافت ۱۰ امتیاز
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: COMPREHENSIVE FINAL EXAM -->
+      <section id="view-final" class="hidden">
+        <div class="hero-panel">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
+            <div>
+              <span class="badge badge-pink">ارزشیابی نهایی همه فصل‌ها</span>
+              <h2 style="margin-top:var(--space-xs);">آزمون جامع پایانی علوم دوم دبستان</h2>
+              <p style="margin:0;color:var(--on-surface-variant);">۱۴ پرسش متنوع از هر ۷ فصل کتاب درسی (چهارگزینه‌ای، جای خالی، صحیح/غلط و وصل‌کردنی)</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:var(--space-sm);">
+              <span id="final-progress-badge" class="badge badge-grape">سوال ۱ از ۱۴</span>
+              <button type="button" class="btn btn-soft" onclick="restartFinalExam()">آزمون دوباره</button>
+            </div>
+          </div>
+
+          <div class="progress-track" style="margin-bottom:var(--space-lg);">
+            <div id="final-progress-bar" class="progress-fill progress-fill-pink" style="width:0%;"></div>
+          </div>
+
+          <div id="final-exam-container" style="display:grid;gap:var(--space-md);"></div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: REPORT CARD & MEDALS -->
+      <section id="view-report" class="hidden" style="display:grid;gap:var(--space-lg);">
+        <div class="hero-panel" id="printable-report-card">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:var(--space-md);margin-bottom:var(--space-lg);">
+            <div>
+              <span class="badge badge-pink">کارنامه رسمی دانش‌آموز</span>
+              <h2 class="display" style="margin-top:var(--space-xs);">
+                کارنامه پیشرفت <em>علوم تجربی</em> پایه دوم
+              </h2>
+              <div class="label-text" style="margin-top:var(--space-xs);">
+                نام دانش‌آموز: <strong id="report-student-name" style="color:var(--on-surface);">—</strong> |
+                طراح سامانه: <strong style="color:var(--secondary);">سالار محمدزاده</strong>
+              </div>
+            </div>
+            <div class="no-print" style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" onclick="printReportCard()">
+                <i data-lucide="printer" aria-hidden="true" style="width:18px;height:18px;"></i>
+                چاپ یا ذخیره PDF کارنامه
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="downloadReportText()">
+                <i data-lucide="download" aria-hidden="true" style="width:18px;height:18px;"></i>
+                دانلود فایل کارنامه
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Summary -->
+          <div class="report-grid" style="margin-bottom:var(--space-lg);">
+            <div class="kpi-card">
+              <span class="label-text">نمره کل (از ۲۰)</span>
+              <div class="kpi-value" id="report-grade-20">۰</div>
+              <span class="badge badge-positive" id="report-qualitative">در حال تلاش</span>
+            </div>
+            <div class="kpi-card" style="box-shadow:var(--shadow-pink);">
+              <span class="label-text">درصد موفقیت کل</span>
+              <div class="kpi-value" id="report-percent">۰٪</div>
+              <span class="label-text">میانگین آزمون‌های فصل‌ها و آزمون جامع</span>
+            </div>
+            <div class="kpi-card" style="box-shadow:var(--shadow-grape);">
+              <span class="label-text">مجموع ستاره‌ها و امتیاز</span>
+              <div class="kpi-value" id="report-stars-total" style="color:var(--secondary);">۰</div>
+              <span class="label-text">از ۲۱ ستاره ممکن فصل‌ها</span>
+            </div>
+          </div>
+
+          <!-- Chapter Breakdown Bars -->
+          <div class="card" style="box-shadow:var(--shadow-sky);margin-bottom:var(--space-lg);">
+            <h3>عملکرد به تفکیک فصل‌ها و آزمون جامع</h3>
+            <div id="report-bars-list" style="display:grid;gap:var(--space-md);margin-top:var(--space-md);"></div>
+          </div>
+
+          <!-- Strengths & Weaknesses -->
+          <div class="lesson-split">
+            <div class="callout-box" style="background:var(--positive-container);color:var(--on-positive-container);">
+              <strong>نقاط قوت تو:</strong>
+              <ul id="report-strengths" class="lesson-points"></ul>
+            </div>
+            <div class="callout-box" style="background:var(--warning-container);color:var(--on-warning-container);">
+              <strong>بخش‌هایی که تمرین بیشتری می‌خواهد:</strong>
+              <ul id="report-weaknesses" class="lesson-points"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medals Collection -->
+        <div class="card card-grape">
+          <h3>کلکسیون مدال‌های افتخار</h3>
+          <p class="label-text" style="margin-bottom:var(--space-md);">با قبولی در هر فصل و تکمیل آزمون جامع، مدال ویژه آن بخش روشن می‌شود.</p>
+          <div class="medal-grid" id="medals-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA: 7 CHAPTERS BASED ON IRANIAN 2ND GRADE SCIENCE TEXTBOOK (C206)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 1,
+        title: `زنگ علوم، هوای سالم و آب سالم`,
+        shortTitle: `هوای سالم و آب سالم`,
+        labId: `env`,
+        medalName: `نگهبان هوا و آب`,
+        summary: `دانش‌آموزان سال دوم درس علوم را با گردش در بوستان و مشاهده دقیق شروع می‌کنند. همان‌طور که در دریاچه زریوار کردستان می‌بینیم، طبیعت پاک خانه جانداران است.`,
+        points: [
+          `یادداشت‌برداری کمک می‌کند مشاهدات خود را دقیق‌تر بیان کنیم.`,
+          `دود خودروها و کارخانه‌ها هوا را آلوده می‌کند و به جانوران و گیاهان آسیب می‌زند.`,
+          `درخت‌کاری، استفاده کمتر از خودروی شخصی و نریختن زباله در آب، محیط را سالم نگه می‌دارد.`
+        ],
+        safety: `بوییدن و چشیدن بعضی چیزها برای سلامتی ضرر دارد؛ قبل از چشیدن یا بوییدن چیزی در طبیعت حتماً با معلم یا بزرگ‌ترها مشورت کنید.`,
+        parentTip: `هنگام گردش و مسافرت، فرزندان خود را به یادداشت‌برداری از آنچه مشاهده می‌کنند تشویق کنید و درباره حفظ محیط سالم با آن‌ها گفت‌وگو نمایید.`,
+        questions: [
+          {
+            type: `mcq`,
+            prompt: `کدام کار به داشتن هوای سالم‌تر کمک می‌کند؟`,
+            options: [`کاشتن درخت و فضای سبز`, `سوزاندن برگ‌ها و زباله`, `ریختن زباله در رودخانه`, `بوق زدن زیاد خودروها`],
+            answer: 0,
+            hint: `گیاهان و درختان هوا را پاک و باطراوت می‌کنند.`,
+            explain: `درخت‌ها هوا را تصفیه می‌کنند و اکسیژن می‌سازند؛ اما سوزاندن زباله دود و آلودگی ایجاد می‌کند.`
+          },
+          {
+            type: `tf`,
+            prompt: `صحیح یا غلط: در گردش علمی می‌توانیم هر گیاه یا ماده ناشناسی را بدون اجازه معلم بچشیم یا ببوییم.`,
+            answer: false,
+            hint: `به هشدار ایمنی درس زنگ علوم فکر کن!`,
+            explain: `غلط است! بوییدن و چشیدن بعضی مواد و گیاهان می‌تواند خطرناک باشد و به سلامتی آسیب بزند.`
+          },
+          {
+            type: `blank`,
+            prompt: `در کتاب علوم، تصویر دریاچه زیبای ______ در استان کردستان را دیدیم که بخش‌هایی از آن یخ زده بود.`,
+            choices: [`زریوار`, `نمک`, `ارومیه`],
+            answer: `زریوار`,
+            hint: `این دریاچه در استان کردستان قرار دارد.`,
+            explain: `دریاچه زریوار در استان کردستان نمونه زیبایی از آب شیرین و محیط زیست جانداران است.`
+          },
+          {
+            type: `match`,
+            prompt: `هر مورد را به نتیجه درست آن وصل کن:`,
+            pairs: [
+              { left: `یادداشت‌برداری`, right: `بیان دقیق مشاهدات` },
+              { left: `دود کارخانه‌ها`, right: `آلودگی هوا` },
+              { left: `زباله در جوی آب`, right: `آسیب به آبزیان` }
+            ],
+            hint: `فکر کن هر کار چه اثری بر کار یا طبیعت می‌گذارد.`,
+            explain: `یادداشت‌برداری برای دقت در علوم است؛ دود باعث آلودگی هوا و زباله باعث آسیب به آبزیان می‌شود.`
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: `زندگی ما و گردش زمین (شب و روز)`,
+        shortTitle: `گردش زمین و شب و روز`,
+        labId: `sun`,
+        medalName: `فضانورد کوچک`,
+        summary: `در آزمایش توپ و چراغ قوه در اتاق تاریک می‌بینیم که نور چراغ فقط نیمی از توپ را روشن می‌کند. زمین نیز به دور خود می‌چرخد و به همین دلیل شب و روز پدید می‌آید.`,
+        points: [
+          `در هر لحظه، نیمی از زمین که رو به خورشید است روز و نیمه دیگر آن شب است.`,
+          `بعضی جانوران مانند جغد و خفاش شب‌ها بیدار هستند و فعالیت می‌کنند.`,
+          `شغل‌هایی مانند پزشک اورژانس، پرستار، نگهبان، آتش‌نشان و نانوا در شب هم به مردم خدمت می‌کنند.`
+        ],
+        safety: `هرگز مستقیم به نور بسیار شدید خورشید یا لامپ پرنور نگاه نکنید تا به چشم‌ها آسیب نرسد.`,
+        parentTip: `با استفاده از کتابخانه یا منابع آموزشی، چگونگی جمع‌آوری اطلاعات درباره جانوران شب‌زی و شغل‌های شبانه را به کودک آموزش دهید.`,
+        questions: [
+          {
+            type: `mcq`,
+            prompt: `علت به وجود آمدن شب و روز چیست؟`,
+            options: [`چرخیدن زمین به دور خودش`, `خاموش شدن خورشید در شب`, `چرخیدن ماه به دور خورشید`, `وزیدن بادهای شدید`],
+            answer: 0,
+            hint: `آزمایش چرخاندن توپ جلوی چراغ را به یاد بیاور!`,
+            explain: `خورشید همیشه می‌تابد؛ چون زمین به دور خودش می‌چرخد، هر قسمت از آن مدتی رو به خورشید (روز) و مدتی پشت به آن (شب) است.`
+          },
+          {
+            type: `tf`,
+            prompt: `صحیح یا غلط: در آزمایش توپ و چراغ در اتاق تاریک، تمام سطح توپ در یک زمان روشن می‌شود.`,
+            answer: false,
+            hint: `آیا نور از پشت توپ هم دیده می‌شود؟`,
+            explain: `غلط است؛ نور فقط نیمی از توپ را که رو به چراغ است روشن می‌کند و نیمه دیگر تاریک می‌ماند.`
+          },
+          {
+            type: `blank`,
+            prompt: `جانورانی مانند ______ و جغد بیشتر در شب فعالیت می‌کنند.`,
+            choices: [`خفاش`, `گنجشک`, `پروانه`],
+            answer: `خفاش`,
+            hint: `یک پرنده یا پستاندار پرنده که در تاریکی شب پرواز می‌کند.`,
+            explain: `خفاش و جغد از جانوران شب‌فعال هستند، اما گنجشک و پروانه در روز فعالیت می‌کنند.`
+          },
+          {
+            type: `match`,
+            prompt: `هر بخش را به توصیف درست آن وصل کن:`,
+            pairs: [
+              { left: `سمت رو به خورشید`, right: `روز` },
+              { left: `سمت پشت به خورشید`, right: `شب` },
+              { left: `شغل شبانه`, right: `آتش‌نشان و پرستار` }
+            ],
+            hint: `جایی که نور هست روز است و جایی که سایه است شب.`,
+            explain: `سمت رو به خورشید روز، سمت پشت به خورشید شب است و مشاغل امدادی در شب هم فعال‌اند.`
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: `دما، نور خورشید و فصل‌ها`,
+        shortTitle: `دما و فصل‌ها`,
+        labId: `sun`,
+        medalName: `کاوشگر خورشید`,
+        summary: `همان‌طور که در جاده ییلاق رضوان‌شهر به خلخال در استان گیلان می‌بینیم، طبیعت در چهار فصل تغییر می‌کند. راز گرما و سرمای فصل‌ها در نحوه تابش نور خورشید است.`,
+        points: [
+          `در آزمایش دو سکه و دو چراغ مطالعه، سکه‌ای که نور به صورت راست به آن می‌تابد بیشتر گرم می‌شود.`,
+          `در فصل تابستان نور خورشید راست‌تر می‌تابد و هوا گرم‌تر است.`,
+          `در فصل زمستان نور خورشید مایل‌تر می‌تابد و هوا سردتر است.`
+        ],
+        safety: `پس از روشن بودن چراغ مطالعه روی سکه، با احتیاط آن را لمس کنید تا اگر خیلی داغ شده باشد انگشتتان نسوزد.`,
+        parentTip: `لباس مناسب هر فصل و چگونگی صرفه‌جویی در وسایل گرمایشی و سرمایشی خانه را در زندگی روزمره با فرزندتان تمرین کنید.`,
+        questions: [
+          {
+            type: `mcq`,
+            prompt: `در آزمایش دو سکه زیر دو چراغ یکسان، کدام سکه بیشتر گرم می‌شود؟`,
+            options: [`سکه‌ای که نور به صورت راست به آن می‌تابد`, `سکه‌ای که نور به صورت مایل به آن می‌تابد`, `هر دو دقیقاً به یک اندازه گرم می‌شوند`, `هیچ‌کدام گرم نمی‌شوند`],
+            answer: 0,
+            hint: `در آزمایشگاه مجازی هم دیدیم نور راست متمرکزتر است.`,
+            explain: `تابش راست انرژی نور را در سطح کوچک‌تری جمع می‌کند و سکه را بسیار گرم‌تر می‌کند.`
+          },
+          {
+            type: `blank`,
+            prompt: `در فصل ______ نور خورشید به صورت مایل‌تر می‌تابد و هوا سرد می‌شود.`,
+            choices: [`زمستان`, `تابستان`, `خرماپزان`],
+            answer: `زمستان`,
+            hint: `سردترین فصل سال کدام است؟`,
+            explain: `در زمستان به دلیل تابش مایل‌تر نور خورشید، گرمای کمتری به زمین می‌رسد.`
+          },
+          {
+            type: `tf`,
+            prompt: `صحیح یا غلط: تصویر جاده ییلاق رضوان‌شهر به خلخال در استان گیلان زیبایی چهار فصل را نشان می‌دهد.`,
+            answer: true,
+            hint: `این تصویر در ابتدای فصل ۴ کتاب علوم آمده است.`,
+            explain: `صحیح است؛ بهار سبز، تابستان پرنور، پاییز رنگارنگ و زمستان برفی در این جاده دیده می‌شود.`
+          },
+          {
+            type: `match`,
+            prompt: `هر فصل را به ویژگی درست آن وصل کن:`,
+            pairs: [
+              { left: `تابستان`, right: `تابش راست‌تر و هوای گرم` },
+              { left: `زمستان`, right: `تابش مایل‌تر و هوای سرد` },
+              { left: `بهار`, right: `شکوفه دادن درختان` }
+            ],
+            hint: `تابش راست یعنی گرمای بیشتر!`,
+            explain: `گرمای تابستان از تابش راست‌تر و سرمای زمستان از تابش مایل‌تر است.`
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: `پیام رمز را پیدا کن (صدا و لرزش)`,
+        shortTitle: `صدا و لرزش`,
+        labId: `sound`,
+        medalName: `مهندس صدا`,
+        summary: `هر صدایی که می‌شنویم از لرزیدن یک جسم به وجود می‌آید. صداها می‌توانند به ما پیام بدهند؛ مثل زنگ مدرسه، آژیر آمبولانس یا صدای زنگ خطر.`,
+        points: [
+          `وقتی کش یا سیم ساز می‌لرزد صدا تولید می‌شود و با متوقف شدن لرزش، صدا قطع می‌شود.`,
+          `برخی صداها کوتاه و برخی بلند هستند؛ همچنین صداها پیام‌های هشدار یا شادی دارند.`,
+          `صداهای بسیار بلند به گوش ما آسیب می‌زنند؛ باید از گوش خود مراقبت کنیم.`
+        ],
+        safety: `نزدیک بلندگوهای بسیار پرصدا نایستید و از هدفون با صدای بلند استفاده نکنید تا شنوایی شما سالم بماند.`,
+        parentTip: `با وسایل ساده خانه مانند شانه، کش، لیوان‌های آب یا قاشق، لرزش و تولید صدا را همراه کودک آزمایش کنید.`,
+        questions: [
+          {
+            type: `mcq`,
+            prompt: `وقتی دست خود را روی کشِ در حال لرزش می‌گذاریم و لرزش را متوقف می‌کنیم، چه اتفاقی می‌افتد؟`,
+            options: [`صدا فوراً قطع می‌شود`, `صدا بلندتر می‌شود`, `کش رنگش عوض می‌شود`, `صدا تغییر نمی‌کند`],
+            answer: 0,
+            hint: `صدا فقط زمانی هست که لرزش وجود داشته باشد.`,
+            explain: `منبع تولید صدا لرزش است؛ با ایستادن لرزش، صدا هم قطع می‌شود.`
+          },
+          {
+            type: `tf`,
+            prompt: `صحیح یا غلط: صدای آژیر آمبولانس و خودروی آتش‌نشانی به ما پیام می‌دهد که راه را باز کنیم.`,
+            answer: true,
+            hint: `آژیرها یک نوع پیام صوتی هشدار هستند.`,
+            explain: `صحیح است؛ برخی صداها در زندگی روزمره پیام مهم و فوری به ما می‌دهند.`
+          },
+          {
+            type: `blank`,
+            prompt: `همه صداها بر اثر ______ اجسام تولید می‌شوند.`,
+            choices: [`لرزیدن`, `سرد شدن`, `رنگ آمیزی`],
+            answer: `لرزیدن`,
+            hint: `در آزمایشگاه با کش همین حرکت سریع را دیدی!`,
+            explain: `بدون لرزش هیچ صدایی ساخته نمی‌شود.`
+          },
+          {
+            type: `match`,
+            prompt: `هر صدا را به پیام یا منبع آن وصل کن:`,
+            pairs: [
+              { left: `زنگ مدرسه`, right: `شروع یا پایان کلاس` },
+              { left: `صدای طبل`, right: `لرزش پوست طبل` },
+              { left: `صدای خیلی بلند`, right: `آسیب به گوش` }
+            ],
+            hint: `به کاربرد هر صدا فکر کن.`,
+            explain: `زنگ مدرسه نشانه وقت کلاس است، طبل با لرزش صدا می‌سازد و صدای خیلی بلند برای گوش مضر است.`
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: `اگر تمام شود... (سوخت‌ها و انرژی خورشیدی)`,
+        shortTitle: `سوخت‌ها و انرژی خورشید`,
+        labId: `sun`,
+        medalName: `دوستدار انرژی پاک`,
+        summary: `بیشتر خودروها و بخاری‌ها از سوخت‌هایی مثل بنزین، گاز طبیعی و نفت استفاده می‌کنند. این سوخت‌ها تمام‌شدنی هستند، اما انرژی خورشید و باد تمام نمی‌شود.`,
+        points: [
+          `سوخت‌هایی مثل نفت، گاز و بنزین در دل زمین ساخته شده‌اند و اگر زیاد مصرف کنیم روزی تمام می‌شوند.`,
+          `استفاده نادرست و زیاد از سوخت‌ها، هوا را هم آلوده می‌کند.`,
+          `خورشید و باد انرژی‌های پاک و تمام‌نشدنی هستند که می‌توانیم از آن‌ها برق و گرما بگیریم.`
+        ],
+        safety: `دست زدن به کبریت، اجاق گاز و بخاری برای کودکان خطرناک است؛ فقط بزرگ‌ترها باید با وسایل سوختی کار کنند.`,
+        parentTip: `صرفه‌جویی در مصرف برق، گاز و آب را با بستن پنجره‌ها هنگام روشن بودن بخاری و خاموش کردن لامپ‌های اضافی تمرین کنید.`,
+        questions: [
+          {
+            type: `mcq`,
+            prompt: `کدام یک از انرژی‌های زیر تمام‌نشدنی و پاک است؟`,
+            options: [`انرژی خورشید و باد`, `بنزین خودرو`, `گازوئیل`, `زغال‌سنگ`],
+            answer: 0,
+            hint: `آیا خورشید با استفاده کردن ما تمام می‌شود؟`,
+            explain: `بنزین، گازوئیل و زغال‌سنگ تمام‌شدنی هستند؛ اما نور خورشید و باد تمام‌نشدنی و پاک‌اند.`
+          },
+          {
+            type: `tf`,
+            prompt: `صحیح یا غلط: خاموش کردن لامپ‌های اضافی در روز به صرفه‌جویی در انرژی کمک می‌کند.`,
+            answer: true,
+            hint: `در روز از نور طبیعی خورشید استفاده می‌کنیم.`,
+            explain: `صحیح است؛ استفاده از نور خورشید به جای لامپ در روز، انرژی را حفظ می‌کند.`
+          },
+          {
+            type: `blank`,
+            prompt: `سوخت‌هایی مانند نفت، گاز و ______ اگر بی‌رویه مصرف شوند، روزی تمام می‌شوند.`,
+            choices: [`بنزین`, `نور خورشید`, `باد`],
+            answer: `بنزین`,
+            hint: `سوختی که در پمپ بنزین داخل باک خودرو می‌ریزند.`,
+            explain: `بنزین از نفت به دست می‌آید و جزو سوخت‌های تمام‌شدنی است.`
+          },
+          {
+            type: `match`,
+            prompt: `هر انرژی را به گروه درستش وصل کن:`,
+            pairs: [
+              { left: `صفحه خورشیدی`, right: `انرژی پاک و تمام‌نشدنی` },
+              { left: `بنزین و نفت`, right: `سوخت تمام‌شدنی` },
+              { left: `پیاده‌روی و دوچرخه`, right: `صرفه‌جویی در سوخت` }
+            ],
+            hint: `بین انرژی‌های پاک و سوخت‌های فسیلی فرق بگذار.`,
+            explain: `صفحه خورشیدی از نور تمام‌نشدنی خورشید برق می‌سازد و دوچرخه‌سواری در مصرف سوخت صرفه‌جویی می‌کند.`
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: `سرگذشت دانه، آشیانه‌ها و رشد گیاه`,
+        shortTitle: `سرگذشت دانه و رشد گیاه`,
+        labId: `bean`,
+        medalName: `باغبان دانا`,
+        summary: `درون هر دانه مثل لوبیا یا گندم، یک گیاه کوچک خوابیده است. وقتی دانه آب، گرمای مناسب و هوا داشته باشد جوانه می‌زند و با نور خورشید سبز و بزرگ می‌شود.`,
+        points: [
+          `دانه‌ها شکل‌ها و اندازه‌های گوناگون دارند؛ بعضی درون میوه‌ها و غلاف‌ها هستند.`,
+          `ریشه آب و مواد را از خاک می‌گیرد و برگ‌ها با کمک نور خورشید برای گیاه غذا می‌سازند.`,
+          `گیاهی که در سایه یا تاریکی بماند، زرد و ضعیف می‌شود و رشد خوبی ندارد.`
+        ],
+        safety: `پس از کاشتن دانه و دست زدن به خاک باغچه یا گلدان، حتماً دست‌های خود را با آب و صابون بشویید.`,
+        parentTip: `همراه فرزندتان یک دانه لوبیا یا عدس در پنبه مرطوب یا گلدان بکارید و مراحل رشد روزانه آن را یادداشت کنید.`,
+        questions: [
+          {
+            type: `mcq`,
+            prompt: `گیاه برای سبز ماندن و رشد خوب به کدام موارد نیاز دارد؟`,
+            options: [`آب، نور خورشید، هوا و خاک مناسب`, `فقط تاریکی و یخ`, `فقط سنگ و پلاستیک`, `نوشابه و شیرینی`],
+            answer: 0,
+            hint: `آزمایش لوبیا در نور و سایه را یادت هست؟`,
+            explain: `دانه و گیاه برای رشد به آب، نور خورشید، هوا، گرمای مناسب و خاک خوب نیاز دارند.`
+          },
+          {
+            type: `tf`,
+            prompt: `صحیح یا غلط: دانه‌ای که هیچ آبی به آن نرسد، به راحتی سبز و بزرگ می‌شود.`,
+            answer: false,
+            hint: `بدون آب چه بر سر دانه می‌آید؟`,
+            explain: `غلط است؛ آب برای بیدار شدن گیاهک درون دانه و جوانه زدن ضروری است.`
+          },
+          {
+            type: `blank`,
+            prompt: `اگر گیاه را در جای تاریک و ______ بگذاریم، برگ‌هایش زرد و ضعیف می‌شوند.`,
+            choices: [`سایه`, `آفتاب`, `باغچه پرنور`],
+            answer: `سایه`,
+            hint: `جایی که نور خورشید به آن نمی‌رسد.`,
+            explain: `برگ گیاه برای ساختن غذا و سبز ماندن به نور خورشید نیاز دارد.`
+          },
+          {
+            type: `match`,
+            prompt: `هر بخش گیاه را به کار آن وصل کن:`,
+            pairs: [
+              { left: `ریشه`, right: `گرفتن آب از خاک` },
+              { left: `برگ`, right: `ساختن غذا با نور خورشید` },
+              { left: `دانه`, right: `تولید گیاه جدید` }
+            ],
+            hint: `ریشه زیر خاک است و برگ‌ها رو به خورشید هستند.`,
+            explain: `ریشه آب می‌گیرد، برگ در نور غذا می‌سازد و دانه گیاه تازه می‌روید.`
+          }
+        ]
+      },
+      {
+        id: 7,
+        title: `حالت‌های ماده: جامد و مایع`,
+        shortTitle: `جامد و مایع`,
+        labId: `matter`,
+        medalName: `دانشمند ماده`,
+        summary: `همه چیزهایی که جا می‌گیرند ماده هستند. همان‌طور که در آزمایش بادام، شربت و شکلات آجیلی دیدیم، مواد یا جامدند یا مایع و گرما می‌تواند آن‌ها را تغییر دهد.`,
+        points: [
+          `مواد جامد مثل بادام، سنگ و مداد، شکل مشخص و ثابتی دارند و با عوض شدن ظرف شکلشان تغییر نمی‌کند.`,
+          `مواد مایع مثل آب، شربت و شیر، شکل ظرف خود را می‌گیرند.`,
+          `شکلات جامد با گرما ذوب (مایع) می‌شود و در جای سرد دوباره جامد می‌شود.`
+        ],
+        safety: `قبل از چیدن و دست زدن به خوراکی‌ها در آزمایش یا جشن، حتماً دست‌های خود را با آب و صابون بشویید و برای گرم کردن شکلات از بزرگ‌ترها کمک بگیرید.`,
+        parentTip: `فهرست مواد جامد و مایع آشپزخانه را با کمک فرزندتان دسته‌بندی کنید و درباره نگهداری صحیح خوراکی‌ها (مثل یخچال یا جای خشک) گفت‌وگو کنید.`,
+        questions: [
+          {
+            type: `mcq`,
+            prompt: `وقتی شربت را از لیوان به داخل کاسه و پارچ می‌ریزیم، چه تغییری می‌کند؟`,
+            options: [`شکل شربت به شکل ظرف جدید درمی‌آید`, `شربت تبدیل به سنگ می‌شود`, `شکل شربت هیچ تغییری نمی‌کند`, `شربت ناپدید می‌شود`],
+            answer: 0,
+            hint: `شربت یک ماده مایع است.`,
+            explain: `آب و شربت مایع هستند و همیشه به شکل همان ظرفی که در آن ریخته می‌شوند درمی‌آیند.`
+          },
+          {
+            type: `tf`,
+            prompt: `صحیح یا غلط: اگر یک عدد بادام را از بشقاب برداریم و داخل لیوان بگذاریم، شکل بادام تغییر می‌کند.`,
+            answer: false,
+            hint: `بادام جامد است یا مایع؟`,
+            explain: `غلط است؛ بادام جامد است و شکل آن در بشقاب و لیوان تغییری نمی‌کند.`
+          },
+          {
+            type: `blank`,
+            prompt: `وقتی به شکلات جامد گرما می‌دهیم ______ می‌شود و با قرار دادن در جای سرد دوباره سفت می‌شود.`,
+            choices: [`ذوب (مایع)`, `بخار`, `آهن`],
+            answer: `ذوب (مایع)`,
+            hint: `در آزمایش شکلات آجیلی دیدیم!`,
+            explain: `گرما شکلات جامد را ذوب کرده و به مایع تبدیل می‌کند تا بتوانیم شکلات آجیلی قالبی درست کنیم.`
+          },
+          {
+            type: `match`,
+            prompt: `هر ماده را به حالت یا محل نگهداری درستش وصل کن:`,
+            pairs: [
+              { left: `بادام و قاشق`, right: `جامد (شکل ثابت)` },
+              { left: `شربت و روغن`, right: `مایع (به شکل ظرف)` },
+              { left: `ژله و شکلات`, right: `نگهداری در یخچال/جای خنک` }
+            ],
+            hint: `جامد شکل ثابت دارد، مایع شکل ظرف را می‌گیرد.`,
+            explain: `بادام جامد و شربت مایع است؛ ژله و شکلات در جای خنک بهتر سالم می‌مانند.`
+          }
+        ]
+      }
+    ];
+
+    // 14 Comprehensive Final Exam Questions (2 per chapter, covering all 4 types)
+    const FINAL_QUESTIONS = [
+      {
+        chapterId: 1,
+        type: `mcq`,
+        prompt: `(فصل ۱) بهترین کار برای کمک به پاکیزه ماندن هوای شهر چیست؟`,
+        options: [`استفاده از دوچرخه و کاشت درخت`, `سوزاندن پلاستیک در حیاط`, `خاموش نکردن خودرو در ترافیک`, `قطع کردن درختان پارک`],
+        answer: 0,
+        hint: `کاری که دود تولید نکند و اکسیژن بسازد.`,
+        explain: `درخت‌ها هوا را پاک می‌کنند و دوچرخه‌سواری دود ایجاد نمی‌کند.`
+      },
+      {
+        chapterId: 1,
+        type: `tf`,
+        prompt: `(فصل ۱) صحیح یا غلط: قبل از بوییدن یا چشیدن مواد ناشناس در گردش علمی، باید با معلم خود مشورت کنیم.`,
+        answer: true,
+        hint: `قانون طلایی ایمنی در زنگ علوم!`,
+        explain: `صحیح است؛ بعضی مواد ممکن است سمی یا مضر باشند.`
+      },
+      {
+        chapterId: 2,
+        type: `blank`,
+        prompt: `(فصل ۲) وقتی نیمی از کره زمین رو به خورشید است ______ و نیمه دیگر که در تاریکی است شب است.`,
+        choices: [`روز`, `زمستان`, `طوفان`],
+        answer: `روز`,
+        hint: `وقتی خورشید می‌تابد چه زمانی است؟`,
+        explain: `نور خورشید نیمی از زمین را روشن می‌کند که در آن جا روز است.`
+      },
+      {
+        chapterId: 2,
+        type: `mcq`,
+        prompt: `(فصل ۲) کدام جانور شب‌ها بیدار است و فعالیت می‌کند؟`,
+        options: [`جغد`, `کبوتر`, `پروانه`, `زنبور عسل`],
+        answer: 0,
+        hint: `پرنده‌ای با چشمان درشت که در شب شکار می‌کند.`,
+        explain: `جغد و خفاش از جانوران شب‌فعال هستند.`
+      },
+      {
+        chapterId: 3,
+        type: `mcq`,
+        prompt: `(فصل ۳) چرا در تابستان هوا از زمستان گرم‌تر است؟`,
+        options: [`چون نور خورشید راست‌تر می‌تابد`, `چون درخت‌ها برگ ندارند`, `چون در تابستان برف می‌بارد`, `چون باد نمی‌وزد`],
+        answer: 0,
+        hint: `آزمایش دو سکه و چراغ مطالعه!`,
+        explain: `تابش راست‌تر نور خورشید گرمای بیشتری به زمین می‌دهد.`
+      },
+      {
+        chapterId: 3,
+        type: `match`,
+        prompt: `(فصل ۳) آزمایش نور و دما را تکمیل کن:`,
+        pairs: [
+          { left: `تابش راست چراغ`, right: `دمای بیشتر سکه` },
+          { left: `تابش مایل چراغ`, right: `دمای کمتر سکه` }
+        ],
+        hint: `کدام تابش گرمای بیشتری می‌داد؟`,
+        explain: `تابش راست گرمای بیشتر و تابش مایل گرمای کمتری ایجاد می‌کند.`
+      },
+      {
+        chapterId: 4,
+        type: `tf`,
+        prompt: `(فصل ۴) صحیح یا غلط: بدون لرزیدن جسم، هیچ صدایی تولید نمی‌شود.`,
+        answer: true,
+        hint: `کشِ بی‌حرکت صدایی دارد؟`,
+        explain: `صحیح است؛ منشأ هر صدا لرزش است.`
+      },
+      {
+        chapterId: 4,
+        type: `blank`,
+        prompt: `(فصل ۴) صدای بسیار بلند به ______ ما آسیب می‌رساند.`,
+        choices: [`گوش`, `ناخن`, `کفش`],
+        answer: `گوش`,
+        hint: `اندام شنوایی بدن!`,
+        explain: `صداهای خیلی شدید به پرده گوش آسیب می‌زنند.`
+      },
+      {
+        chapterId: 5,
+        type: `mcq`,
+        prompt: `(فصل ۵) کدام مورد جزو سوخت‌های تمام‌شدنی است؟`,
+        options: [`بنزین و گاز`, `نور خورشید`, `باد`, `انرژی موج دریا`],
+        answer: 0,
+        hint: `سوختی که روزی در زمین تمام می‌شود.`,
+        explain: `نفت، بنزین و گاز تمام‌شدنی‌اند؛ اما خورشید و باد تمام نمی‌شوند.`
+      },
+      {
+        chapterId: 5,
+        type: `tf`,
+        prompt: `(فصل ۵) صحیح یا غلط: انرژی خورشیدی یک انرژی پاک و تمام‌نشدنی است.`,
+        answer: true,
+        hint: `خورشید دود ایجاد نمی‌کند.`,
+        explain: `صحیح است؛ خورشید هوا را آلوده نمی‌کند و تمام‌نشدنی است.`
+      },
+      {
+        chapterId: 6,
+        type: `mcq`,
+        prompt: `(فصل ۶) کدام بخش گیاه آب را از خاک می‌گیرد؟`,
+        options: [`ریشه`, `گلبرگ`, `میوه`, `دانه`],
+        answer: 0,
+        hint: `بخشی که داخل خاک رشد می‌کند.`,
+        explain: `ریشه در خاک قرار دارد و آب و مواد را جذب می‌کند.`
+      },
+      {
+        chapterId: 6,
+        type: `blank`,
+        prompt: `(فصل ۶) دانه‌ای که در جای تاریک رشد کند، برگ‌هایش ______ و ضعیف می‌شود.`,
+        choices: [`زرد`, `آبی`, `سنگین`],
+        answer: `زرد`,
+        hint: `برعکس رنگ سبز و شاداب!`,
+        explain: `در نبود نور خورشید، برگ‌ها زرد و بی‌جان می‌شوند.`
+      },
+      {
+        chapterId: 7,
+        type: `match`,
+        prompt: `(فصل ۷) حالت مواد را به درستی وصل کن:`,
+        pairs: [
+          { left: `بادام و مداد`, right: `جامد` },
+          { left: `آب و شربت`, right: `مایع` },
+          { left: `گرما دادن به شکلات`, right: `ذوب شدن` }
+        ],
+        hint: `مواد را بر اساس شکل ثابت یا گرفتن شکل ظرف دسته‌بندی کن.`,
+        explain: `بادام جامد است، شربت مایع است و شکلات با گرما ذوب می‌شود.`
+      },
+      {
+        chapterId: 7,
+        type: `mcq`,
+        prompt: `(فصل ۷) در آزمایش ده دانه نخودچی با ۱۰ قطره آب در ظرف در بسته پس از یک هفته چه می‌بینیم؟`,
+        options: [`نخودچی‌های خیس تغییر شکل داده یا جوانه/کپک می‌زنند`, `نخودچی‌ها به طلا تبدیل می‌شوند`, `آب هیچ اثری روی خوراکی ندارد`, `ظرف یخ می‌زند`],
+        answer: 0,
+        hint: `رطوبت و آب بر مواد غذایی اثر می‌گذارد.`,
+        explain: `آب باعث تغییر، نرم شدن، جوانه زدن یا کپک زدن مواد غذایی در ظرف بسته می‌شود.`
+      }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (with window.notebookAppApi persistence)
+    // =========================================================================
+    const DEFAULT_STATE = {
+      student: { firstName: ``, lastName: ``, loggedIn: false },
+      teacherUnlocked: false,
+      activeView: `chapters`,
+      activeChapterId: 1,
+      activeLabId: `sun`,
+      points: 0,
+      chapterProgress: {}, // { [id]: { passed: bool, bestScore: number, total: number, stars: number, attempts: number } }
+      labsCompleted: {},   // { sun: bool, sound: bool, bean: bool, matter: bool, env: bool }
+      finalExam: {
+        completed: false,
+        score: 0,
+        total: FINAL_QUESTIONS.length,
+        chapterBreakdown: {} // { [chapterId]: { correct: number, total: number } }
+      }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    // Ephemeral UI state for current quizzes & labs (not required in saved state)
+    let chapterQuizRuntime = {
+      chapterId: 1,
+      index: 0,
+      correctCount: 0,
+      answered: false,
+      selectedBlank: ``,
+      matchSelectedLeft: null,
+      matchedPairs: [],
+      showHint: false
+    };
+
+    let finalExamRuntime = {
+      index: 0,
+      correctCount: 0,
+      answered: false,
+      selectedBlank: ``,
+      matchSelectedLeft: null,
+      matchedPairs: [],
+      showHint: false,
+      breakdown: {}
+    };
+
+    let beanLabRuntime = { day: 1, watered: false };
+    let matterLabRuntime = { temp: 20, type: `almond`, container: `glass` };
+    let audioCtx = null;
+
+    // =========================================================================
+    // HELPER UTILITIES
+    // =========================================================================
+    function toPersianDigits(num) {
+      const map = [`۰`, `۱`, `۲`, `۳`, `۴`, `۵`, `۶`, `۷`, `۸`, `۹`];
+      return String(num).replace(/\d/g, function(d) { return map[Number(d)]; });
+    }
+
+    async function persistState() {
+      const ind = document.getElementById(`save-indicator`);
+      if (ind) ind.textContent = `در حال ذخیره…`;
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+        if (ind) ind.textContent = `ذخیره خودکار انجام شد`;
+      } catch (e) {
+        if (ind) ind.textContent = `ذخیره خودکار فعال`;
+      }
+    }
+
+    function setMascotMessage(title, badge, msg, happy) {
+      const t = document.getElementById(`mascot-title`);
+      const b = document.getElementById(`mascot-badge`);
+      const m = document.getElementById(`mascot-message`);
+      const mouth = document.getElementById(`mascot-mouth`);
+      if (t) t.textContent = title;
+      if (b) b.textContent = badge;
+      if (m) m.textContent = msg;
+      if (mouth) {
+        mouth.setAttribute(`d`, happy ? `M28 56 Q40 68 52 56` : `M32 60 Q40 62 48 60`);
+      }
+    }
+
+    function isChapterUnlocked(chapterId) {
+      if (appState.teacherUnlocked) return true;
+      if (chapterId === 1) return true;
+      const prev = appState.chapterProgress[chapterId - 1];
+      return Boolean(prev && prev.passed);
+    }
+
+    function computeTotals() {
+      let stars = 0;
+      let medals = 0;
+      let passedChapters = 0;
+      let chapterPercentSum = 0;
+      let completedAssessments = 0;
+
+      CHAPTERS.forEach(function(ch) {
+        const prog = appState.chapterProgress[ch.id];
+        if (prog) {
+          stars += prog.stars || 0;
+          if (prog.passed) {
+            medals += 1;
+            passedChapters += 1;
+          }
+          if (prog.total > 0) {
+            chapterPercentSum += Math.round((prog.bestScore / prog.total) * 100);
+            completedAssessments += 1;
+          }
+        }
+      });
+
+      if (appState.finalExam && appState.finalExam.completed) {
+        medals += 1; // 8th medal: Grand Science Genius
+        completedAssessments += 1;
+      }
+
+      const labsCount = Object.keys(appState.labsCompleted || {}).filter(function(k) {
+        return appState.labsCompleted[k];
+      }).length;
+
+      const totalSteps = CHAPTERS.length + 1; // 7 chapters + 1 final exam
+      const doneSteps = passedChapters + (appState.finalExam.completed ? 1 : 0);
+      const progressPct = Math.round((doneSteps / totalSteps) * 100);
+
+      let avgPercent = 0;
+      if (completedAssessments > 0) {
+        const finalPct = appState.finalExam.completed
+          ? Math.round((appState.finalExam.score / appState.finalExam.total) * 100)
+          : 0;
+        avgPercent = Math.round((chapterPercentSum + finalPct) / completedAssessments);
+      }
+
+      return {
+        stars: stars,
+        medals: medals,
+        passedChapters: passedChapters,
+        labsCount: labsCount,
+        progressPct: progressPct,
+        avgPercent: avgPercent
+      };
+    }
+
+    // =========================================================================
+    // LOGIN & NAVIGATION
+    // =========================================================================
+    function submitLogin(event) {
+      event.preventDefault();
+      const fInput = document.getElementById(`input-first-name`);
+      const lInput = document.getElementById(`input-last-name`);
+      const errEl = document.getElementById(`login-error`);
+      if (!fInput || !lInput) return;
+
+      const first = fInput.value.trim();
+      const last = lInput.value.trim();
+      if (!first || !last) {
+        if (errEl) {
+          errEl.textContent = `لطفاً نام و نام خانوادگی خود را کامل وارد کن.`;
+          errEl.classList.remove(`hidden`);
+        }
+        return;
+      }
+      if (errEl) errEl.classList.add(`hidden`);
+
+      appState.student = { firstName: first, lastName: last, loggedIn: true };
+      setMascotMessage(`سلام ${first} جان!`, `خوش آمدی`, `من دانا هستم! خیلی خوشحالم که کنارم هستی. از فصل ۱ شروع کنیم؟`, true);
+      persistState();
+      renderAppShell();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = `<i data-lucide="alert-circle" aria-hidden="true" style="width:16px;height:16px;"></i> برای پاک کردن مطمئنی؟ دوباره بزن`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" style="width:16px;height:16px;"></i> شروع مجدد`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      persistState();
+      renderAppShell();
+    }
+
+    function toggleTeacherUnlock() {
+      appState.teacherUnlocked = !appState.teacherUnlocked;
+      const label = document.getElementById(`teacher-unlock-label`);
+      if (label) {
+        label.textContent = appState.teacherUnlocked
+          ? `قفل مرحله‌ای غیرفعال است (همه باز)`
+          : `باز کردن همه فصل‌ها (راهنمای معلم)`;
+      }
+      persistState();
+      renderChaptersGrid();
+      setMascotMessage(
+        `راهنمای معلم:`,
+        appState.teacherUnlocked ? `همه فصل‌ها باز شد` : `حالت مرحله‌ای فعال شد`,
+        appState.teacherUnlocked
+          ? `اکنون می‌توانید به هر ۷ فصل و آزمون‌ها به صورت آزاد دسترسی داشته باشید.`
+          : `حالت مرحله‌ای بازی‌گونه فعال شد؛ فصل‌های بعدی با قبولی در هر فصل باز می‌شوند.`,
+        true
+      );
+    }
+
+    function switchView(viewName) {
+      appState.activeView = viewName;
+      const views = [`chapters`, `labs`, `final`, `report`];
+      views.forEach(function(v) {
+        const panel = document.getElementById(`view-${v}`);
+        const tab = document.getElementById(`tab-${v}`);
+        if (panel) {
+          if (v === viewName) panel.classList.remove(`hidden`);
+          else panel.classList.add(`hidden`);
+        }
+        if (tab) {
+          if (v === viewName) tab.classList.add(`active`);
+          else tab.classList.remove(`active`);
+        }
+      });
+
+      if (viewName === `chapters`) {
+        renderChaptersGrid();
+        renderActiveChapter();
+      } else if (viewName === `labs`) {
+        selectLab(appState.activeLabId || `sun`);
+      } else if (viewName === `final`) {
+        renderFinalExam();
+      } else if (viewName === `report`) {
+        renderReportCard();
+      }
+      persistState();
+    }
+
+    function renderAppShell() {
+      const loginSec = document.getElementById(`view-login`);
+      const mainSec = document.getElementById(`app-main`);
+      const hudRow = document.getElementById(`student-hud-row`);
+      const nameEl = document.getElementById(`hud-student-name`);
+
+      if (!appState.student || !appState.student.loggedIn) {
+        if (loginSec) loginSec.classList.remove(`hidden`);
+        if (mainSec) mainSec.classList.add(`hidden`);
+        if (hudRow) hudRow.classList.add(`hidden`);
+      } else {
+        if (loginSec) loginSec.classList.add(`hidden`);
+        if (mainSec) mainSec.classList.remove(`hidden`);
+        if (hudRow) hudRow.classList.remove(`hidden`);
+        if (nameEl) nameEl.textContent = `${appState.student.firstName} ${appState.student.lastName}`;
+        const label = document.getElementById(`teacher-unlock-label`);
+        if (label) {
+          label.textContent = appState.teacherUnlocked
+            ? `قفل مرحله‌ای غیرفعال است (همه باز)`
+            : `باز کردن همه فصل‌ها (راهنمای معلم)`;
+        }
+        switchView(appState.activeView || `chapters`);
+      }
+      updateHudStats();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateHudStats() {
+      const totals = computeTotals();
+      const ptsEl = document.getElementById(`hud-points`);
+      const starsEl = document.getElementById(`hud-stars`);
+      const medalsEl = document.getElementById(`hud-medals`);
+      const pctEl = document.getElementById(`hud-progress-pct`);
+      const barEl = document.getElementById(`hud-progress-bar`);
+      const labBadge = document.getElementById(`lab-completed-badge`);
+
+      if (ptsEl) ptsEl.textContent = toPersianDigits(appState.points || 0);
+      if (starsEl) starsEl.textContent = toPersianDigits(totals.stars);
+      if (medalsEl) medalsEl.textContent = toPersianDigits(totals.medals);
+      if (pctEl) pctEl.textContent = `${toPersianDigits(totals.progressPct)}٪`;
+      if (barEl) barEl.style.width = `${totals.progressPct}%`;
+      if (labBadge) labBadge.textContent = `${toPersianDigits(totals.labsCount)} از ۵ آزمایش انجام شده`;
+    }
+
+    // =========================================================================
+    // CHAPTERS & LESSON + QUIZ RENDERER
+    // =========================================================================
+    function renderChaptersGrid() {
+      const grid = document.getElementById(`chapters-grid`);
+      if (!grid) return;
+
+      grid.innerHTML = CHAPTERS.map(function(ch) {
+        const unlocked = isChapterUnlocked(ch.id);
+        const prog = appState.chapterProgress[ch.id] || { passed: false, stars: 0, bestScore: 0, total: ch.questions.length };
+        const isSelected = appState.activeChapterId === ch.id;
+        const pct = prog.total ? Math.round((prog.bestScore / prog.total) * 100) : 0;
+
+        const statusBadge = !unlocked
+          ? `<span class="badge"><i data-lucide="lock" aria-hidden="true" style="width:14px;height:14px;"></i> قفل</span>`
+          : prog.passed
+            ? `<span class="badge badge-positive"><i data-lucide="check" aria-hidden="true" style="width:14px;height:14px;"></i> ${toPersianDigits(prog.stars)} ستاره</span>`
+            : `<span class="badge badge-pink">آماده یادگیری</span>`;
+
+        const actionBtn = unlocked
+          ? `<button type="button" class="btn ${isSelected ? 'btn-primary' : 'btn-soft'}" onclick="openChapter(${ch.id})" style="width:100%;">
+               ${isSelected ? 'در حال مطالعه' : 'باز کردن فصل و آزمون'}
+             </button>`
+          : `<button type="button" class="btn btn-soft" disabled style="width:100%;">
+               ابتدا آزمون فصل ${toPersianDigits(ch.id - 1)} را قبول شو
+             </button>`;
+
+        return `
+          <article class="chapter-card ${unlocked ? 'unlocked' : 'locked'} ${isSelected ? 'selected' : ''}">
+            <div>
+              <div class="chapter-head">
+                <span class="chapter-num-pill">${toPersianDigits(ch.id)}</span>
+                ${statusBadge}
+              </div>
+              <h3 style="margin-top:var(--space-sm);">${ch.shortTitle}</h3>
+              <p class="label-text" style="margin:0;">${ch.title}</p>
+            </div>
+            <div style="display:grid;gap:var(--space-sm);">
+              <div class="progress-track" style="height:10px;">
+                <div class="progress-fill ${prog.passed ? '' : 'progress-fill-grape'}" style="width:${pct}%;"></div>
+              </div>
+              ${actionBtn}
+            </div>
+          </article>
+        `;
+      }).join(``);
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function openChapter(chapterId) {
+      if (!isChapterUnlocked(chapterId)) return;
+      appState.activeChapterId = chapterId;
+      chapterQuizRuntime = {
+        chapterId: chapterId,
+        index: 0,
+        correctCount: 0,
+        answered: false,
+        selectedBlank: ``,
+        matchSelectedLeft: null,
+        matchedPairs: [],
+        showHint: false
+      };
+      renderChaptersGrid();
+      renderActiveChapter();
+      persistState();
+      const panel = document.getElementById(`active-chapter-panel`);
+      if (panel) panel.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function openRelatedLab() {
+      const ch = CHAPTERS.find(function(c) { return c.id === appState.activeChapterId; });
+      if (!ch) return;
+      appState.activeLabId = ch.labId;
+      switchView(`labs`);
+    }
+
+    function renderActiveChapter() {
+      const ch = CHAPTERS.find(function(c) { return c.id === appState.activeChapterId; }) || CHAPTERS[0];
+      const badge = document.getElementById(`chapter-badge-label`);
+      const title = document.getElementById(`chapter-active-title`);
+      const summary = document.getElementById(`chapter-summary`);
+      const points = document.getElementById(`chapter-points`);
+      const safety = document.getElementById(`chapter-safety-text`);
+      const parent = document.getElementById(`chapter-parent-text`);
+
+      if (badge) badge.textContent = `فصل ${toPersianDigits(ch.id)}`;
+      if (title) title.textContent = ch.title;
+      if (summary) summary.textContent = ch.summary;
+      if (points) points.innerHTML = ch.points.map(function(p) { return `<li>${p}</li>`; }).join(``);
+      if (safety) safety.textContent = ch.safety;
+      if (parent) parent.textContent = ch.parentTip;
+
+      renderChapterQuiz();
+    }
+
+    // =========================================================================
+    // SHARED QUESTION RENDERING ENGINE (4 TYPES: MCQ, TF, BLANK, MATCH)
+    // =========================================================================
+    function buildQuestionMarkup(q, runtime, modePrefix) {
+      const hintBlock = runtime.showHint
+        ? `<div class="callout-box" style="background:var(--warning-container);color:var(--on-warning-container);">
+             <strong>راهنمای دانا:</strong>
+             <span>${q.hint}</span>
+           </div>`
+        : ``;
+
+      let body = ``;
+      if (q.type === `mcq`) {
+        body = `<div style="display:grid;gap:var(--space-sm);">` +
+          q.options.map(function(opt, idx) {
+            return `<button type="button" class="quiz-option" id="${modePrefix}-opt-${idx}" ${runtime.answered ? `disabled` : ``} onclick="answerMcq('${modePrefix}', ${idx})">
+              <span class="badge badge-grape">${toPersianDigits(idx + 1)}</span>
+              <span>${opt}</span>
+            </button>`;
+          }).join(``) + `</div>`;
+      } else if (q.type === `tf`) {
+        body = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-md);">
+          <button type="button" class="btn btn-positive" id="${modePrefix}-tf-true" ${runtime.answered ? `disabled` : ``} onclick="answerTf('${modePrefix}', true)" style="min-height:56px;">
+            <i data-lucide="check" aria-hidden="true" style="width:20px;height:20px;"></i>
+            صحیح است
+          </button>
+          <button type="button" class="btn btn-danger-soft" id="${modePrefix}-tf-false" ${runtime.answered ? `disabled` : ``} onclick="answerTf('${modePrefix}', false)" style="min-height:56px;">
+            <i data-lucide="x" aria-hidden="true" style="width:20px;height:20px;"></i>
+            غلط است
+          </button>
+        </div>`;
+      } else if (q.type === `blank`) {
+        const displaySentence = q.prompt.replace(`______`, `<strong style="color:var(--primary);padding:0 6px;border-bottom:2px dashed var(--primary);">${runtime.selectedBlank || `……`}</strong>`);
+        body = `
+          <p style="font-size:var(--subhead-size);font-weight:700;margin:0;">${displaySentence}</p>
+          <div class="blank-chips">
+            ${q.choices.map(function(c) {
+              const activeCls = runtime.selectedBlank === c ? `active` : ``;
+              return `<button type="button" class="chip-btn ${activeCls}" ${runtime.answered ? `disabled` : ``} onclick="selectBlankWord('${modePrefix}', '${c}')">${c}</button>`;
+            }).join(``)}
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary" ${runtime.answered || !runtime.selectedBlank ? `disabled` : ``} onclick="submitBlank('${modePrefix}')">بررسی پاسخ</button>
+          </div>
+        `;
+      } else if (q.type === `match`) {
+        const rights = q.pairs.map(function(p, i) { return { text: p.right, idx: i }; });
+        // deterministic shuffle based on prompt length so order isn't trivial 1-to-1
+        const shiftedRights = rights.slice(1).concat(rights.slice(0, 1));
+        body = `
+          <p class="label-text" style="margin:0;">ابتدا روی یک مورد از ستون راست بزن و سپس مورد متناظرش را در ستون چپ انتخاب کن:</p>
+          <div class="matching-grid">
+            <div class="match-col">
+              ${q.pairs.map(function(p, i) {
+                const isDone = runtime.matchedPairs.some(function(mp) { return mp.leftIdx === i; });
+                const isSel = runtime.matchSelectedLeft === i;
+                return `<button type="button" class="quiz-option ${isDone ? 'correct' : isSel ? 'selected' : ''}" ${runtime.answered || isDone ? `disabled` : ``} onclick="selectMatchLeft('${modePrefix}', ${i})">${p.left}</button>`;
+              }).join(``)}
+            </div>
+            <div class="match-col">
+              ${shiftedRights.map(function(r) {
+                const isDone = runtime.matchedPairs.some(function(mp) { return mp.rightIdx === r.idx; });
+                return `<button type="button" class="quiz-option ${isDone ? 'correct' : ''}" ${runtime.answered || isDone ? `disabled` : ``} onclick="selectMatchRight('${modePrefix}', ${r.idx})">${r.text}</button>`;
+              }).join(``)}
+            </div>
+          </div>
+        `;
+      }
+
+      const promptHeader = q.type === `blank` ? `<span class="badge badge-sky">پرسش جای خالی</span>` : `<p style="font-size:var(--subhead-size);font-weight:700;margin:0;">${q.prompt}</p>`;
+
+      return `
+        ${promptHeader}
+        ${body}
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:var(--space-sm);flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" onclick="toggleHint('${modePrefix}')" style="min-height:44px;padding:0.4rem 1rem;font-size:var(--label-size);">
+            <i data-lucide="lightbulb" aria-hidden="true" style="width:16px;height:16px;"></i>
+            ${runtime.showHint ? `بستن راهنما` : `نیاز به راهنما دارم`}
+          </button>
+        </div>
+        ${hintBlock}
+        <div id="${modePrefix}-feedback"></div>
+      `;
+    }
+
+    function getRuntimeAndQuestions(modePrefix) {
+      if (modePrefix === `ch`) {
+        const ch = CHAPTERS.find(function(c) { return c.id === chapterQuizRuntime.chapterId; }) || CHAPTERS[0];
+        return { runtime: chapterQuizRuntime, questions: ch.questions, chapter: ch };
+      }
+      return { runtime: finalExamRuntime, questions: FINAL_QUESTIONS, chapter: null };
+    }
+
+    function renderChapterQuiz() {
+      const container = document.getElementById(`chapter-quiz-container`);
+      const badge = document.getElementById(`quiz-progress-badge`);
+      if (!container) return;
+
+      const ch = CHAPTERS.find(function(c) { return c.id === chapterQuizRuntime.chapterId; }) || CHAPTERS[0];
+      if (chapterQuizRuntime.index >= ch.questions.length) {
+        const score = chapterQuizRuntime.correctCount;
+        const total = ch.questions.length;
+        const pct = Math.round((score / total) * 100);
+        const passed = pct >= 60;
+        const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : passed ? 1 : 0;
+
+        if (badge) badge.textContent = `پایان آزمون فصل`;
+        container.innerHTML = `
+          <div class="callout-box" style="background:${passed ? 'var(--positive-container)' : 'var(--warning-container)'};color:${passed ? 'var(--on-positive-container)' : 'var(--on-warning-container)'};">
+            <h3>${passed ? `آفرین! آزمون فصل ${toPersianDigits(ch.id)} را با موفقیت گذراندی` : `نزدیک بود! دوباره تلاش کن`}</h3>
+            <p style="margin:0;">پاسخ درست: <strong>${toPersianDigits(score)} از ${toPersianDigits(total)}</strong> (${toPersianDigits(pct)}٪) — ستاره کسب‌شده: <strong>${toPersianDigits(stars)} ستاره</strong></p>
+            ${passed && ch.id < CHAPTERS.length ? `<p style="margin:0;">فصل ${toPersianDigits(ch.id + 1)} و مدال «${ch.medalName}» برای تو باز شد!</p>` : ``}
+          </div>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" onclick="restartChapterQuiz(${ch.id})">تمرین دوباره این آزمون</button>
+            ${passed && ch.id < CHAPTERS.length
+              ? `<button type="button" class="btn btn-primary" onclick="openChapter(${ch.id + 1})">رفتن به فصل بعدی</button>`
+              : passed && ch.id === CHAPTERS.length
+                ? `<button type="button" class="btn btn-primary" onclick="switchView('final')">ورود به آزمون جامع پایانی</button>`
+                : ``}
+          </div>
+        `;
+        return;
+      }
+
+      const q = ch.questions[chapterQuizRuntime.index];
+      if (badge) badge.textContent = `سوال ${toPersianDigits(chapterQuizRuntime.index + 1)} از ${toPersianDigits(ch.questions.length)}`;
+      container.innerHTML = buildQuestionMarkup(q, chapterQuizRuntime, `ch`);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function restartChapterQuiz(chapterId) {
+      chapterQuizRuntime = {
+        chapterId: chapterId,
+        index: 0,
+        correctCount: 0,
+        answered: false,
+        selectedBlank: ``,
+        matchSelectedLeft: null,
+        matchedPairs: [],
+        showHint: false
+      };
+      renderChapterQuiz();
+    }
+
+    function toggleHint(modePrefix) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      ctx.runtime.showHint = !ctx.runtime.showHint;
+      if (modePrefix === `ch`) renderChapterQuiz();
+      else renderFinalExam();
+    }
+
+    function showFeedbackAndAdvanceButton(modePrefix, isCorrect, q) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      ctx.runtime.answered = true;
+      if (isCorrect) {
+        ctx.runtime.correctCount += 1;
+        appState.points += 15;
+        setMascotMessage(`آفرین کاوشگر!`, `+۱۵ امتیاز`, q.explain, true);
+      } else {
+        setMascotMessage(`اشکال ندارد، یاد گرفتی!`, `توضیح علمی`, q.explain, false);
+      }
+
+      if (modePrefix === `final`) {
+        const chId = q.chapterId;
+        if (!finalExamRuntime.breakdown[chId]) {
+          finalExamRuntime.breakdown[chId] = { correct: 0, total: 0 };
+        }
+        finalExamRuntime.breakdown[chId].total += 1;
+        if (isCorrect) finalExamRuntime.breakdown[chId].correct += 1;
+      }
+
+      const fb = document.getElementById(`${modePrefix}-feedback`);
+      if (fb) {
+        fb.innerHTML = `
+          <div class="callout-box" style="background:${isCorrect ? 'var(--positive-container)' : 'var(--error-container)'};color:${isCorrect ? 'var(--on-positive-container)' : 'var(--on-error-container)'};">
+            <strong>${isCorrect ? `پاسخ کاملاً درست بود!` : `پاسخ درست نبود، ولی نگران نباش:`}</strong>
+            <span>${q.explain}</span>
+          </div>
+          <div style="margin-top:var(--space-sm);">
+            <button type="button" class="btn btn-primary" onclick="nextQuestion('${modePrefix}')">
+              سوال بعدی
+              <i data-lucide="arrow-left" aria-hidden="true" style="width:18px;height:18px;"></i>
+            </button>
+          </div>
+        `;
+      }
+      if (modePrefix === `ch`) {
+        renderChaptersGrid();
+      }
+      if (modePrefix === `final`) {
+        const bar = document.getElementById(`final-progress-bar`);
+        if (bar) {
+          const pct = Math.round(((ctx.runtime.index + 1) / FINAL_QUESTIONS.length) * 100);
+          bar.style.width = `${pct}%`;
+        }
+      }
+      updateHudStats();
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function answerMcq(modePrefix, chosenIdx) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      if (ctx.runtime.answered) return;
+      const q = ctx.questions[ctx.runtime.index];
+      const isCorrect = chosenIdx === q.answer;
+      const chosenBtn = document.getElementById(`${modePrefix}-opt-${chosenIdx}`);
+      const rightBtn = document.getElementById(`${modePrefix}-opt-${q.answer}`);
+      if (rightBtn) rightBtn.classList.add(`correct`);
+      if (chosenBtn && !isCorrect) chosenBtn.classList.add(`wrong`);
+      showFeedbackAndAdvanceButton(modePrefix, isCorrect, q);
+    }
+
+    function answerTf(modePrefix, val) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      if (ctx.runtime.answered) return;
+      const q = ctx.questions[ctx.runtime.index];
+      const isCorrect = val === q.answer;
+      const tBtn = document.getElementById(`${modePrefix}-tf-true`);
+      const fBtn = document.getElementById(`${modePrefix}-tf-false`);
+      if (tBtn) tBtn.disabled = true;
+      if (fBtn) fBtn.disabled = true;
+      showFeedbackAndAdvanceButton(modePrefix, isCorrect, q);
+    }
+
+    function selectBlankWord(modePrefix, word) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      if (ctx.runtime.answered) return;
+      ctx.runtime.selectedBlank = word;
+      if (modePrefix === `ch`) renderChapterQuiz();
+      else renderFinalExam();
+    }
+
+    function submitBlank(modePrefix) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      if (ctx.runtime.answered || !ctx.runtime.selectedBlank) return;
+      const q = ctx.questions[ctx.runtime.index];
+      const isCorrect = ctx.runtime.selectedBlank === q.answer;
+      showFeedbackAndAdvanceButton(modePrefix, isCorrect, q);
+    }
+
+    function selectMatchLeft(modePrefix, leftIdx) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      if (ctx.runtime.answered) return;
+      ctx.runtime.matchSelectedLeft = leftIdx;
+      if (modePrefix === `ch`) renderChapterQuiz();
+      else renderFinalExam();
+    }
+
+    function selectMatchRight(modePrefix, rightIdx) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      if (ctx.runtime.answered || ctx.runtime.matchSelectedLeft === null) return;
+      const q = ctx.questions[ctx.runtime.index];
+      const leftIdx = ctx.runtime.matchSelectedLeft;
+      if (leftIdx === rightIdx) {
+        ctx.runtime.matchedPairs.push({ leftIdx: leftIdx, rightIdx: rightIdx });
+        ctx.runtime.matchSelectedLeft = null;
+        if (ctx.runtime.matchedPairs.length === q.pairs.length) {
+          if (modePrefix === `ch`) renderChapterQuiz();
+          else renderFinalExam();
+          const currentQ = ctx.questions[ctx.runtime.index];
+          showFeedbackAndAdvanceButton(modePrefix, true, currentQ);
+          return;
+        }
+      } else {
+        ctx.runtime.matchSelectedLeft = null;
+        setMascotMessage(`دوباره دقت کن!`, `وصل‌کردنی`, `این دو مورد با هم جفت نیستند؛ راهنما را ببین یا دوباره امتحان کن.`, false);
+      }
+      if (modePrefix === `ch`) renderChapterQuiz();
+      else renderFinalExam();
+    }
+
+    function nextQuestion(modePrefix) {
+      const ctx = getRuntimeAndQuestions(modePrefix);
+      ctx.runtime.index += 1;
+      ctx.runtime.answered = false;
+      ctx.runtime.selectedBlank = ``;
+      ctx.runtime.matchSelectedLeft = null;
+      ctx.runtime.matchedPairs = [];
+      ctx.runtime.showHint = false;
+
+      if (modePrefix === `ch`) {
+        const ch = ctx.chapter;
+        if (ctx.runtime.index >= ch.questions.length) {
+          finalizeChapterQuiz(ch);
+        }
+        renderChapterQuiz();
+        renderChaptersGrid();
+      } else {
+        if (ctx.runtime.index >= FINAL_QUESTIONS.length) {
+          finalizeFinalExam();
+        }
+        renderFinalExam();
+      }
+      updateHudStats();
+      persistState();
+    }
+
+    function finalizeChapterQuiz(ch) {
+      const score = chapterQuizRuntime.correctCount;
+      const total = ch.questions.length;
+      const pct = Math.round((score / total) * 100);
+      const passed = pct >= 60;
+      const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : passed ? 1 : 0;
+
+      const prev = appState.chapterProgress[ch.id] || { passed: false, bestScore: 0, total: total, stars: 0, attempts: 0 };
+      appState.chapterProgress[ch.id] = {
+        passed: prev.passed || passed,
+        bestScore: Math.max(prev.bestScore, score),
+        total: total,
+        stars: Math.max(prev.stars, stars),
+        attempts: (prev.attempts || 0) + 1
+      };
+      if (passed && !prev.passed) {
+        appState.points += 30;
+        setMascotMessage(`فوق‌العاده بود!`, `مدال «${ch.medalName}» باز شد`, `مرحله بعدی باز شد و ۳۰ امتیاز تشویقی گرفتی!`, true);
+      }
+    }
+
+    // =========================================================================
+    // VIRTUAL SCIENCE LABS (5 INTERACTIVE SIMULATIONS)
+    // =========================================================================
+    function selectLab(labId) {
+      appState.activeLabId = labId;
+      const ids = [`sun`, `sound`, `bean`, `matter`, `env`];
+      ids.forEach(function(id) {
+        const panel = document.getElementById(`lab-panel-${id}`);
+        const btn = document.getElementById(`lab-btn-${id}`);
+        if (panel) {
+          if (id === labId) panel.classList.remove(`hidden`);
+          else panel.classList.add(`hidden`);
+        }
+        if (btn) {
+          btn.className = id === labId ? `btn btn-primary` : `btn btn-soft`;
+        }
+      });
+      persistState();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function markLabDone(labId) {
+      if (!appState.labsCompleted[labId]) {
+        appState.labsCompleted[labId] = true;
+        appState.points += 10;
+        setMascotMessage(`آزمایشگاه کامل شد!`, `+۱۰ امتیاز آزمایشگر`, `مشاهده دقیق تو در آزمایش ثبت شد. دانشمندان واقعی همین‌طور آزمایش می‌کنند!`, true);
+      } else {
+        setMascotMessage(`عالیه!`, `آزمایش مرور شد`, `این آزمایش قبلاً ثبت شده و امتیاز آن را گرفته‌ای.`, true);
+      }
+      updateHudStats();
+      persistState();
+    }
+
+    // Lab 1: Sun Angle & Thermometer
+    function updateSunLab(minsVal) {
+      const mins = Number(minsVal);
+      const valEl = document.getElementById(`sun-minutes-val`);
+      const tDirectFill = document.getElementById(`therm-direct-fill`);
+      const tDirectLabel = document.getElementById(`therm-direct-label`);
+      const tSlantFill = document.getElementById(`therm-slant-fill`);
+      const tSlantLabel = document.getElementById(`therm-slant-label`);
+      const resEl = document.getElementById(`sun-lab-result`);
+
+      const tempDirect = 25 + Math.round(mins * 1.8);
+      const tempSlant = 25 + Math.round(mins * 0.65);
+
+      if (valEl) valEl.textContent = `${toPersianDigits(mins)} دقیقه`;
+      if (tDirectLabel) tDirectLabel.textContent = `${toPersianDigits(tempDirect)}°C`;
+      if (tSlantLabel) tSlantLabel.textContent = `${toPersianDigits(tempSlant)}°C`;
+
+      if (tDirectFill) {
+        const h = 45 + mins * 4.5;
+        tDirectFill.setAttribute(`y`, String(120 - h));
+        tDirectFill.setAttribute(`height`, String(h));
+      }
+      if (tSlantFill) {
+        const h2 = 25 + mins * 2;
+        tSlantFill.setAttribute(`y`, String(120 - h2));
+        tSlantFill.setAttribute(`height`, String(h2));
+      }
+      if (resEl) {
+        resEl.innerHTML = mins === 0
+          ? `<strong>نتیجه مشاهده:</strong><span>اسلایدر زمان را جلو ببر تا گرمای دو سکه را مقایسه کنی.</span>`
+          : `<strong>نتیجه مشاهده:</strong><span>دمای سکه با تابش راست (${toPersianDigits(tempDirect)}°C) خیلی بیشتر از سکه با تابش مایل (${toPersianDigits(tempSlant)}°C) بالا رفت!</span>`;
+      }
+    }
+
+    // Lab 2: Rubber Band Sound & Web Audio Synthesis
+    function updateSoundTension(val) {
+      const level = Number(val);
+      const txt = level === 1 ? `شل` : level === 2 ? `متوسط` : `سفت`;
+      const el = document.getElementById(`band-tension-val`);
+      const band = document.getElementById(`sound-rubber-band`);
+      if (el) el.textContent = txt;
+      if (band) band.setAttribute(`stroke-width`, level === 1 ? `8` : level === 2 ? `6` : `4`);
+    }
+
+    function pluckRubberBand() {
+      const slider = document.getElementById(`slider-band-tension`);
+      const level = slider ? Number(slider.value) : 2;
+      const band = document.getElementById(`sound-rubber-band`);
+      const waves = document.getElementById(`sound-waves-group`);
+      const status = document.getElementById(`sound-svg-status`);
+
+      if (band) {
+        band.classList.remove(`vibrating`);
+        void band.offsetWidth;
+        band.classList.add(`vibrating`);
+      }
+      if (waves) waves.setAttribute(`opacity`, `1`);
+      if (status) {
+        status.textContent = level === 3
+          ? `لرزش سریع — صدای زیر تولید شد!`
+          : level === 2
+            ? `لرزش متوسط — صدای متعادل تولید شد!`
+            : `لرزش آهسته — صدای بم تولید شد!`;
+      }
+
+      // Web Audio synthesized pluck
+      try {
+        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextCls) {
+          if (!audioCtx) audioCtx = new AudioContextCls();
+          if (audioCtx.state === `suspended`) audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const freq = level === 1 ? 165 : level === 2 ? 260 : 410;
+          osc.type = `triangle`;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.28, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.65);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.68);
+        }
+      } catch (e) { /* Ignore if audio blocked */ }
+
+      setTimeout(function() {
+        if (waves) waves.setAttribute(`opacity`, `0`);
+      }, 900);
+    }
+
+    // Lab 3: Bean Growth
+    function waterBeans() {
+      beanLabRuntime.watered = true;
+      const badge = document.getElementById(`bean-water-badge`);
+      if (badge) badge.textContent = `آبیاری شده (آماده رشد)`;
+      updateBeanVisuals();
+    }
+
+    function advanceBeanDay() {
+      if (!beanLabRuntime.watered) {
+        const res = document.getElementById(`bean-lab-result`);
+        if (res) res.innerHTML = `<strong>توقف رشد:</strong><span>دانه بدون آب جوانه نمی‌زند! ابتدا دکمه «آبیاری هر دو گلدان» را بزن.</span>`;
+        return;
+      }
+      if (beanLabRuntime.day < 10) {
+        beanLabRuntime.day += 1;
+      }
+      updateBeanVisuals();
+    }
+
+    function resetBeanLab() {
+      beanLabRuntime = { day: 1, watered: false };
+      const badge = document.getElementById(`bean-water-badge`);
+      if (badge) badge.textContent = `نیاز به آبیاری`;
+      updateBeanVisuals();
+    }
+
+    function updateBeanVisuals() {
+      const day = beanLabRuntime.day;
+      const dayEl = document.getElementById(`bean-day-val`);
+      const sunStem = document.getElementById(`bean-sun-stem`);
+      const sunL1 = document.getElementById(`bean-sun-leaf1`);
+      const sunL2 = document.getElementById(`bean-sun-leaf2`);
+      const shStem = document.getElementById(`bean-shade-stem`);
+      const shL1 = document.getElementById(`bean-shade-leaf1`);
+      const res = document.getElementById(`bean-lab-result`);
+
+      if (dayEl) dayEl.textContent = toPersianDigits(day);
+
+      const sunHeight = (day - 1) * 12;
+      const topY = 205 - sunHeight;
+      if (sunStem) sunStem.setAttribute(`d`, `M118 205 Q115 ${205 - sunHeight / 2} 118 ${topY}`);
+      if (sunL1) {
+        const r = day > 2 ? Math.min(20, (day - 2) * 3) : 0;
+        sunL1.setAttribute(`cy`, String(topY + 12));
+        sunL1.setAttribute(`rx`, String(r));
+        sunL1.setAttribute(`ry`, String(r * 0.55));
+      }
+      if (sunL2) {
+        const r2 = day > 3 ? Math.min(22, (day - 3) * 3) : 0;
+        sunL2.setAttribute(`cy`, String(topY + 4));
+        sunL2.setAttribute(`rx`, String(r2));
+        sunL2.setAttribute(`ry`, String(r2 * 0.55));
+      }
+
+      const shHeight = (day - 1) * 7;
+      const shTopY = 205 - shHeight;
+      if (shStem) shStem.setAttribute(`d`, `M342 205 Q352 ${205 - shHeight / 2} 336 ${shTopY}`);
+      if (shL1) {
+        const r3 = day > 4 ? Math.min(9, (day - 4) * 1.5) : 0;
+        shL1.setAttribute(`cy`, String(shTopY + 6));
+        shL1.setAttribute(`rx`, String(r3));
+        shL1.setAttribute(`ry`, String(r3 * 0.45));
+      }
+
+      if (res) {
+        if (day === 1 && !beanLabRuntime.watered) {
+          res.innerHTML = `<strong>وضعیت رشد:</strong><span>ابتدا به گلدان‌ها آب بده و سپس روزها را جلو ببر!</span>`;
+        } else if (day < 4) {
+          res.innerHTML = `<strong>روز ${toPersianDigits(day)}:</strong><span>دانه‌ها در خاک مرطوب در حال بیدار شدن و جوانه زدن هستند.</span>`;
+        } else {
+          res.innerHTML = `<strong>روز ${toPersianDigits(day)}:</strong><span>لوبیای زیر نور آفتاب ساقه قوی و برگ‌های سبز دارد، اما لوبیای در سایه زرد و ضعیف مانده است!</span>`;
+        }
+      }
+    }
+
+    // Lab 4: Matter (Chocolate & Solid/Liquid)
+    function updateChocTemp(val) {
+      const t = Number(val);
+      matterLabRuntime.temp = t;
+      const lbl = document.getElementById(`choc-temp-val`);
+      const svgTxt = document.getElementById(`choc-temp-text`);
+      const solidShape = document.getElementById(`choc-solid-shape`);
+      const meltShape = document.getElementById(`choc-melt-shape`);
+      const isMelted = t >= 36;
+
+      if (lbl) lbl.textContent = `${toPersianDigits(t)}°C`;
+      if (svgTxt) svgTxt.textContent = `دما: ${toPersianDigits(t)}°C (${isMelted ? `ذوب شده / مایع` : `جامد`})`;
+      if (solidShape) solidShape.setAttribute(`opacity`, isMelted ? `0` : `1`);
+      if (meltShape) meltShape.setAttribute(`opacity`, isMelted ? `1` : `0`);
+    }
+
+    function setMatterType(mType) {
+      matterLabRuntime.type = mType;
+      const b1 = document.getElementById(`btn-mat-almond`);
+      const b2 = document.getElementById(`btn-mat-syrup`);
+      if (b1) b1.className = mType === `almond` ? `chip-btn active` : `chip-btn`;
+      if (b2) b2.className = mType === `syrup` ? `chip-btn active` : `chip-btn`;
+      updateMatterVisuals();
+    }
+
+    function setContainerType(cType) {
+      matterLabRuntime.container = cType;
+      const b1 = document.getElementById(`btn-cont-glass`);
+      const b2 = document.getElementById(`btn-cont-plate`);
+      if (b1) b1.className = cType === `glass` ? `chip-btn active` : `chip-btn`;
+      if (b2) b2.className = cType === `plate` ? `chip-btn active` : `chip-btn`;
+      updateMatterVisuals();
+    }
+
+    function updateMatterVisuals() {
+      const g = document.getElementById(`container-glass`);
+      const p = document.getElementById(`container-plate`);
+      const almond = document.getElementById(`matter-almond`);
+      const sGlass = document.getElementById(`matter-syrup-glass`);
+      const sPlate = document.getElementById(`matter-syrup-plate`);
+      const txt = document.getElementById(`matter-shape-text`);
+
+      const isGlass = matterLabRuntime.container === `glass`;
+      const isAlmond = matterLabRuntime.type === `almond`;
+
+      if (g) g.classList.toggle(`hidden`, !isGlass);
+      if (p) p.classList.toggle(`hidden`, isGlass);
+      if (almond) {
+        almond.classList.toggle(`hidden`, !isAlmond);
+        almond.setAttribute(`cy`, isGlass ? `182` : `190`);
+      }
+      if (sGlass) sGlass.classList.toggle(`hidden`, isAlmond || !isGlass);
+      if (sPlate) sPlate.classList.toggle(`hidden`, isAlmond || isGlass);
+
+      if (txt) {
+        txt.textContent = isAlmond
+          ? `بادام (جامد): در ${isGlass ? `لیوان` : `بشقاب`} شکلش ثابت است`
+          : `شربت (مایع): به شکل ${isGlass ? `لیوان` : `بشقاب`} درآمد!`;
+      }
+    }
+
+    // Lab 5: Water Filter & Air Smoke
+    function runWaterFilter() {
+      const clean = document.getElementById(`env-clean-water`);
+      const res = document.getElementById(`env-lab-result`);
+      if (clean) {
+        clean.setAttribute(`y`, `208`);
+        clean.setAttribute(`height`, `36`);
+      }
+      if (res) {
+        res.innerHTML = `<strong>نتیجه صافی آب:</strong><span>گل‌ولای داخل لایه‌های سنگ‌ریزه، ماسه و زغال گیر افتاد و آب شفاف شد. (یادآوری: برای نوشیدن به آب لوله‌کشی تصفیه‌شده نیاز داریم)</span>`;
+      }
+    }
+
+    function toggleAirSmoke(isSmoky) {
+      const s1 = document.getElementById(`env-smoke-1`);
+      const s2 = document.getElementById(`env-smoke-2`);
+      const s3 = document.getElementById(`env-smoke-3`);
+      const sky = document.getElementById(`env-air-sky`);
+      const lbl = document.getElementById(`env-air-label`);
+
+      const op = isSmoky ? `0.78` : `0`;
+      if (s1) s1.setAttribute(`opacity`, op);
+      if (s2) s2.setAttribute(`opacity`, op);
+      if (s3) s3.setAttribute(`opacity`, op);
+      if (sky) sky.setAttribute(`fill`, isSmoky ? `var(--surface-container-high)` : `var(--lab-sky-light)`);
+      if (lbl) {
+        lbl.textContent = isSmoky ? `دود بطری هوا را کدر و آلوده کرد!` : `درخت هوا را پاک و سالم نگه داشت!`;
+        lbl.setAttribute(`fill`, isSmoky ? `var(--error)` : `var(--positive)`);
+      }
+    }
+
+    // =========================================================================
+    // FINAL COMPREHENSIVE EXAM
+    // =========================================================================
+    function restartFinalExam() {
+      finalExamRuntime = {
+        index: 0,
+        correctCount: 0,
+        answered: false,
+        selectedBlank: ``,
+        matchSelectedLeft: null,
+        matchedPairs: [],
+        showHint: false,
+        breakdown: {}
+      };
+      renderFinalExam();
+    }
+
+    function finalizeFinalExam() {
+      appState.finalExam = {
+        completed: true,
+        score: finalExamRuntime.correctCount,
+        total: FINAL_QUESTIONS.length,
+        chapterBreakdown: finalExamRuntime.breakdown
+      };
+      appState.points += 50;
+      setMascotMessage(`تبریک فراوان!`, `آزمون جامع کامل شد`, `مدال «نابغه علوم دوم» را گرفتی! اکنون می‌توانی کارنامه زیبایت را ببینی.`, true);
+      persistState();
+    }
+
+    function renderFinalExam() {
+      const container = document.getElementById(`final-exam-container`);
+      const badge = document.getElementById(`final-progress-badge`);
+      const bar = document.getElementById(`final-progress-bar`);
+      if (!container) return;
+
+      if (finalExamRuntime.index >= FINAL_QUESTIONS.length) {
+        const score = finalExamRuntime.correctCount;
+        const total = FINAL_QUESTIONS.length;
+        const pct = Math.round((score / total) * 100);
+        if (badge) badge.textContent = `آزمون جامع تمام شد`;
+        if (bar) bar.style.width = `100%`;
+
+        container.innerHTML = `
+          <div class="callout-box" style="background:var(--positive-container);color:var(--on-positive-container);">
+            <h3>آزمون جامع پایانی با موفقیت به پایان رسید!</h3>
+            <p style="margin:0;">پاسخ درست تو: <strong>${toPersianDigits(score)} از ${toPersianDigits(total)}</strong> (${toPersianDigits(pct)}٪)</p>
+          </div>
+          <div style="display:flex;gap:var(--space-sm);flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="switchView('report')">مشاهده کارنامه کامل و چاپ PDF</button>
+            <button type="button" class="btn btn-soft" onclick="restartFinalExam()">شرکت دوباره در آزمون جامع</button>
+          </div>
+        `;
+        return;
+      }
+
+      const q = FINAL_QUESTIONS[finalExamRuntime.index];
+      const pct = Math.round((finalExamRuntime.index / FINAL_QUESTIONS.length) * 100);
+      if (badge) badge.textContent = `سوال ${toPersianDigits(finalExamRuntime.index + 1)} از ${toPersianDigits(FINAL_QUESTIONS.length)}`;
+      if (bar) bar.style.width = `${pct}%`;
+
+      container.innerHTML = buildQuestionMarkup(q, finalExamRuntime, `final`);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    // =========================================================================
+    // REPORT CARD & MEDALS + PRINT / EXPORT
+    // =========================================================================
+    function getQualitativeGrade(pct) {
+      if (pct >= 85) return `خیلی خوب`;
+      if (pct >= 70) return `خوب`;
+      if (pct >= 50) return `قابل قبول`;
+      return `نیاز به تلاش بیشتر`;
+    }
+
+    function renderReportCard() {
+      const totals = computeTotals();
+      const nameEl = document.getElementById(`report-student-name`);
+      const grade20El = document.getElementById(`report-grade-20`);
+      const qualEl = document.getElementById(`report-qualitative`);
+      const pctEl = document.getElementById(`report-percent`);
+      const starsEl = document.getElementById(`report-stars-total`);
+      const barsList = document.getElementById(`report-bars-list`);
+      const strList = document.getElementById(`report-strengths`);
+      const weakList = document.getElementById(`report-weaknesses`);
+      const medalsGrid = document.getElementById(`medals-grid`);
+
+      const grade20 = ((totals.avgPercent / 100) * 20).toFixed(1).replace(`.0`, ``);
+      if (nameEl) nameEl.textContent = `${appState.student.firstName} ${appState.student.lastName}`;
+      if (grade20El) grade20El.textContent = toPersianDigits(grade20);
+      if (qualEl) qualEl.textContent = getQualitativeGrade(totals.avgPercent);
+      if (pctEl) pctEl.textContent = `${toPersianDigits(totals.avgPercent)}٪`;
+      if (starsEl) starsEl.textContent = toPersianDigits(totals.stars);
+
+      const strengths = [];
+      const weaknesses = [];
+
+      if (barsList) {
+        let rowsHtml = CHAPTERS.map(function(ch) {
+          const prog = appState.chapterProgress[ch.id];
+          const pct = prog && prog.total ? Math.round((prog.bestScore / prog.total) * 100) : 0;
+          if (prog && pct >= 75) strengths.push(`فصل ${toPersianDigits(ch.id)}: ${ch.shortTitle} (${toPersianDigits(pct)}٪)`);
+          else weaknesses.push(`فصل ${toPersianDigits(ch.id)}: ${ch.shortTitle} — ${prog ? `${toPersianDigits(pct)}٪` : `هنوز آزمون داده نشده`}`);
+
+          return `
+            <div class="score-bar-row">
+              <span class="field-label">${toPersianDigits(ch.id)}. ${ch.shortTitle}</span>
+              <div class="progress-track">
+                <div class="progress-fill ${pct >= 75 ? '' : 'progress-fill-grape'}" style="width:${pct}%;"></div>
+              </div>
+              <strong style="text-align:left;font-variant-numeric:tabular-nums;">${toPersianDigits(pct)}٪</strong>
+            </div>
+          `;
+        }).join(``);
+
+        const fPct = appState.finalExam.completed
+          ? Math.round((appState.finalExam.score / appState.finalExam.total) * 100)
+          : 0;
+        rowsHtml += `
+          <div class="score-bar-row">
+            <span class="field-label" style="color:var(--primary);">آزمون جامع پایانی</span>
+            <div class="progress-track">
+              <div class="progress-fill progress-fill-pink" style="width:${fPct}%;"></div>
+            </div>
+            <strong style="text-align:left;font-variant-numeric:tabular-nums;">${toPersianDigits(fPct)}٪</strong>
+          </div>
+        `;
+        barsList.innerHTML = rowsHtml;
+      }
+
+      if (strList) {
+        strList.innerHTML = strengths.length
+          ? strengths.map(function(s) { return `<li>${s}</li>`; }).join(``)
+          : `<li>با گذراندن آزمون فصل‌ها، نقاط قوت درخشان تو اینجا نمایش داده می‌شود.</li>`;
+      }
+      if (weakList) {
+        weakList.innerHTML = weaknesses.length
+          ? weaknesses.map(function(w) { return `<li>${w}</li>`; }).join(``)
+          : `<li>آفرین! در همه فصل‌ها عملکردی عالی داشته‌ای.</li>`;
+      }
+
+      if (medalsGrid) {
+        const allMedals = CHAPTERS.map(function(ch) {
+          const prog = appState.chapterProgress[ch.id];
+          return { name: ch.medalName, sub: `فصل ${toPersianDigits(ch.id)}`, unlocked: Boolean(prog && prog.passed) };
+        });
+        allMedals.push({
+          name: `نابغه علوم دوم`,
+          sub: `آزمون جامع پایانی`,
+          unlocked: Boolean(appState.finalExam && appState.finalExam.completed)
+        });
+
+        medalsGrid.innerHTML = allMedals.map(function(m) {
+          return `
+            <div class="medal-card ${m.unlocked ? '' : 'locked'}">
+              <svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true">
+                <circle cx="32" cy="30" r="22" fill="${m.unlocked ? 'var(--lab-gold)' : 'var(--outline-variant)'}"/>
+                <polygon points="32,16 36,25 46,26 39,33 41,43 32,38 23,43 25,33 18,26 28,25" fill="var(--surface-container-low)"/>
+              </svg>
+              <strong>${m.name}</strong>
+              <span class="label-text">${m.sub} • ${m.unlocked ? `کسب‌شده` : `قفل`}</span>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function printReportCard() {
+      window.print();
+    }
+
+    function downloadReportText() {
+      const totals = computeTotals();
+      const grade20 = ((totals.avgPercent / 100) * 20).toFixed(1).replace(`.0`, ``);
+      const lines = [
+        `کارنامه سامانه آموزشی علوم تجربی پایه دوم دبستان (کتاب C206)`,
+        `طراح سامانه: سالار محمدزاده`,
+        `نام دانش‌آموز: ${appState.student.firstName} ${appState.student.lastName}`,
+        `نمره کل از ۲۰: ${toPersianDigits(grade20)} (${getQualitativeGrade(totals.avgPercent)})`,
+        `درصد موفقیت کل: ${toPersianDigits(totals.avgPercent)}٪`,
+        `امتیاز کل: ${toPersianDigits(appState.points)} | ستاره‌ها: ${toPersianDigits(totals.stars)} | مدال‌ها: ${toPersianDigits(totals.medals)} از ۸`,
+        `----------------------------------------`,
+        `جزئیات فصل‌ها:`
+      ];
+      CHAPTERS.forEach(function(ch) {
+        const prog = appState.chapterProgress[ch.id];
+        const pct = prog && prog.total ? Math.round((prog.bestScore / prog.total) * 100) : 0;
+        lines.push(`فصل ${toPersianDigits(ch.id)} (${ch.shortTitle}): ${toPersianDigits(pct)}٪`);
+      });
+      const fPct = appState.finalExam.completed
+        ? Math.round((appState.finalExam.score / appState.finalExam.total) * 100)
+        : 0;
+      lines.push(`آزمون جامع پایانی: ${toPersianDigits(fPct)}٪`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: lines.join(`\n`),
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `karnameh-oloom-2.txt`
+        });
+      }
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to clean default state
+      }
+
+      renderAppShell();
+      updateSunLab(0);
+      updateSoundTension(2);
+      updateBeanVisuals();
+      updateChocTemp(20);
+      updateMatterVisuals();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
